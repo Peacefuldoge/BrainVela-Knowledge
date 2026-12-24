@@ -233,7 +233,39 @@ file deletion, filter behavior, citation IDs, SSE, API key and ranking metrics.
   Benchmark an appropriate Chinese tokenizer/analyzer before using bilingual corpora.
 - `502 LLM/RAG backend error`: verify `RAG_LLM_BASE_URL` and served model ID in vLLM.
 
-## 10. Roadmap and documented constraints
+## 10. Integration with EEG-Agent-Core & EEG-Agent-UI
+
+`EEG-Agent-RAG` acts as the standalone literature/protocol retrieval backend for
+`EEG-Agent-Core` (`lookup_eeg_evidence` tool) and `EEG-Agent-UI` (`/rag` command,
+workbench RAG search, and citation rendering).
+
+### Shared environment variables
+
+Set these in `EEG-Agent-Core` and `EEG-Agent-UI` so they point to this service:
+
+```dotenv
+EEG_RAG_BASE_URL=http://127.0.0.1:8010
+EEG_RAG_API_KEY=your-shared-secret   # must match RAG_API_KEY in EEG-Agent-RAG (optional if unset)
+```
+
+(`RAG_BASE_URL` and `RAG_API_KEY` are also accepted as fallbacks.)
+
+### Three-service startup flow
+
+1. **Start EEG-Agent-RAG** (default `http://127.0.0.1:8010`):
+   ```bash
+   bash infra/start-milvus.sh
+   uv run eeg-rag init
+   uv run eeg-rag ingest data/sample/eeg_methods.md --source demo --license synthetic
+   uv run uvicorn eeg_agent_rag.api.app:app --host 127.0.0.1 --port 8010
+   ```
+2. **Verify health**: `GET http://127.0.0.1:8010/health` returns `{"status":"ok","milvus":"connected",...}`.
+3. **Connect EEG-Agent-Core / EEG-Agent-UI**: export `EEG_RAG_BASE_URL=http://127.0.0.1:8010`
+   (and `EEG_RAG_API_KEY` if `RAG_API_KEY` is configured), then start `EEG-Agent-UI`
+   or create `EEGSession(data_root=..., output_root=..., rag_base_url=...)`. See
+   `examples/agent_tool_adapter.py` for direct Python usage and tool registration.
+
+## 11. Roadmap and documented constraints
 
 See [architecture](docs/architecture.md) and [API reference](docs/api.md). Recommended
 next steps: async durable ingestion queue + PostgreSQL registry, improved PDF/table
