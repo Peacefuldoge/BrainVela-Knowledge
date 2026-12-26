@@ -1,0 +1,740 @@
+[
+  {
+    "filename": "1-s2.0-S000689932500424X-main.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\1-s2.0-S000689932500424X-main.pdf",
+    "size_bytes": 8072059,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "1-s2.0-S0010482522001032-main.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\1-s2.0-S0010482522001032-main.pdf",
+    "size_bytes": 4871424,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "1-s2.0-S0010482522002128-main.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\1-s2.0-S0010482522002128-main.pdf",
+    "size_bytes": 7393693,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "1-s2.0-S0169260719320000-main.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\1-s2.0-S0169260719320000-main.pdf",
+    "size_bytes": 1648804,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "1-s2.0-S0893608019303983-main.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\1-s2.0-S0893608019303983-main.pdf",
+    "size_bytes": 2885081,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "1-s2.0-S0893608025002163-main.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\1-s2.0-S0893608025002163-main.pdf",
+    "size_bytes": 4514682,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "1-s2.0-S0933365718306882-main.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\1-s2.0-S0933365718306882-main.pdf",
+    "size_bytes": 3877559,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "1-s2.0-S0950705120303981-main.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\1-s2.0-S0950705120303981-main.pdf",
+    "size_bytes": 2643584,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "1-s2.0-S1388245720303497-main.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\1-s2.0-S1388245720303497-main.pdf",
+    "size_bytes": 722391,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "1-s2.0-S1388245720304892-main.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\1-s2.0-S1388245720304892-main.pdf",
+    "size_bytes": 2117357,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "3404893.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\3404893.pdf",
+    "size_bytes": 627451,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "3511808.3557589.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\3511808.3557589.pdf",
+    "size_bytes": 1171125,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "3574198.3574214.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\3574198.3574214.pdf",
+    "size_bytes": 7097079,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "A_Federated_Model_with_Self-Supervised_Learning_and_Broad_Learning_for_Distributed_Epilepsy_Subtyping.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\A_Federated_Model_with_Self-Supervised_Learning_and_Broad_Learning_for_Distributed_Epilepsy_Subtyping.pdf",
+    "size_bytes": 1648490,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "A_Hybrid_Deep_Learning_and_Probabilistic_Framework_for_EEG-Based_Schizophrenia_Diagnosis.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\A_Hybrid_Deep_Learning_and_Probabilistic_Framework_for_EEG-Based_Schizophrenia_Diagnosis.pdf",
+    "size_bytes": 1692081,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "A_Multimodal_Approach_for_Identifying_Autism_Spectrum_Disorders_in_Children.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\A_Multimodal_Approach_for_Identifying_Autism_Spectrum_Disorders_in_Children.pdf",
+    "size_bytes": 2182152,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "A_New_Signal_to_Image_Mapping_Procedure_and_Convolutional_Neural_Networks_for_Efficient_Schizophrenia_Detection_in_EEG_Recordings.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\A_New_Signal_to_Image_Mapping_Procedure_and_Convolutional_Neural_Networks_for_Efficient_Schizophrenia_Detection_in_EEG_Recordings.pdf",
+    "size_bytes": 2430547,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "A_Novel_Unsupervised_Autoencoder-Based_HFOs_Detector_in_Intracranial_EEG_Signals.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\A_Novel_Unsupervised_Autoencoder-Based_HFOs_Detector_in_Intracranial_EEG_Signals.pdf",
+    "size_bytes": 1155957,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "A_Robust_Deep_Learning_Model_to_Predict_Epileptic_Seizures_based_on_Electroencephalographic_EEG_Signals.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\A_Robust_Deep_Learning_Model_to_Predict_Epileptic_Seizures_based_on_Electroencephalographic_EEG_Signals.pdf",
+    "size_bytes": 663928,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "A_Semi-Supervised_Few-Shot_Learning_Model_for_Epileptic_Seizure_Detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\A_Semi-Supervised_Few-Shot_Learning_Model_for_Epileptic_Seizure_Detection.pdf",
+    "size_bytes": 1213684,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ADHD_Classification_Through_EEG-derived_Centrality_Measures_and_Machine_Learning_A_Neurobiological_Perspective.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ADHD_Classification_Through_EEG-derived_Centrality_Measures_and_Machine_Learning_A_Neurobiological_Perspective.pdf",
+    "size_bytes": 1894570,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Advanced_Neural_Network_Optimization_for_Eeg-Based_Epileptic_Seizure_Detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Advanced_Neural_Network_Optimization_for_Eeg-Based_Epileptic_Seizure_Detection.pdf",
+    "size_bytes": 407933,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "AI-Driven_Neurodiagnostics_A_Scalable_Framework_for_EEG_Anomaly_Detection_Using_a_Distributed-Delay_Neural_Mass_Model.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\AI-Driven_Neurodiagnostics_A_Scalable_Framework_for_EEG_Anomaly_Detection_Using_a_Distributed-Delay_Neural_Mass_Model.pdf",
+    "size_bytes": 3889714,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Algorithm_for_EEG_Signal_Recognition_Based_on_Unsupervised_Pretraining_and_Transformer_Attention_Network.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Algorithm_for_EEG_Signal_Recognition_Based_on_Unsupervised_Pretraining_and_Transformer_Attention_Network.pdf",
+    "size_bytes": 915716,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0032_A_Convolutional_Autoencoder_based_Explainable_Clustering_Approach_for_Resting_State_EEG_Analysis.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0032_A_Convolutional_Autoencoder_based_Explainable_Clustering_Approach_for_Resting_State_EEG_Analysis.pdf",
+    "size_bytes": 838173,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0051_Resting_State_EEG_Classification_of_Children_With_ADHD.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0051_Resting_State_EEG_Classification_of_Children_With_ADHD.pdf",
+    "size_bytes": 2615826,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0148_Enhancing_Deep_Learning_Based_Epileptic_Seizure_Detection_with_Generative_AI_Techniques.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0148_Enhancing_Deep_Learning_Based_Epileptic_Seizure_Detection_with_Generative_AI_Techniques.pdf",
+    "size_bytes": 435959,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0149_Semi_Supervised_Epileptic_Seizure_Detection_Using_Anomaly_Detecting_Autoencoder.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0149_Semi_Supervised_Epileptic_Seizure_Detection_Using_Anomaly_Detecting_Autoencoder.pdf",
+    "size_bytes": 5408582,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0440_Identification_of_psychiatric_disorder_subtypes_from_functional_connectivity_patterns_in_resting_state_electroencephalography.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0440_Identification_of_psychiatric_disorder_subtypes_from_functional_connectivity_patterns_in_resting_state_electroencephalography.pdf",
+    "size_bytes": 3063751,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0467_Symptom_dimensions_of_resting_state_electroencephalographic_functional_connectivity_in_autism_fulltext.txt",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0467_Symptom_dimensions_of_resting_state_electroencephalographic_functional_connectivity_in_autism_fulltext.txt",
+    "size_bytes": 69387,
+    "ext": ".txt"
+  },
+  {
+    "filename": "ALL-0504_Comparative_analysis_of_transfer_learning_performance_on_generalised_EEG_data_for_use_in_a_depression_diagnosis_task.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0504_Comparative_analysis_of_transfer_learning_performance_on_generalised_EEG_data_for_use_in_a_depression_diagnosis_task.pdf",
+    "size_bytes": 8040703,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0560_Smart_neurocare_approach_for_detection_of_epileptic_seizures_using_deep_learning_based_temporal_analysis_of_EEG_patterns.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0560_Smart_neurocare_approach_for_detection_of_epileptic_seizures_using_deep_learning_based_temporal_analysis_of_EEG_patterns.pdf",
+    "size_bytes": 3807188,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0565_Early_seizure_detection_in_childhood_focal_epilepsy_with_electroencephalogram_feature_fusion_on_deep_autoencoder_learning_and_channel_correlations.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0565_Early_seizure_detection_in_childhood_focal_epilepsy_with_electroencephalogram_feature_fusion_on_deep_autoencoder_learning_and_channel_correlations.pdf",
+    "size_bytes": 3969715,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0567_Classification_of_EEG_Signals_for_Epileptic_Seizures_Using_Feature_Dimension_Reduction_Algorithm_based_on_LPP.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0567_Classification_of_EEG_Signals_for_Epileptic_Seizures_Using_Feature_Dimension_Reduction_Algorithm_based_on_LPP.pdf",
+    "size_bytes": 2662596,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0568_Epileptic_EEG_signal_classification_using_an_improved_VMD_based_convolutional_stacked_autoencoder.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0568_Epileptic_EEG_signal_classification_using_an_improved_VMD_based_convolutional_stacked_autoencoder.pdf",
+    "size_bytes": 6130018,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0569_An_efficient_epileptic_seizure_detection_based_on_tunable_Q_wavelet_transform_and_DCVAE_stacked_Bi_LSTM_model_using_electroencephalogram.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0569_An_efficient_epileptic_seizure_detection_based_on_tunable_Q_wavelet_transform_and_DCVAE_stacked_Bi_LSTM_model_using_electroencephalogram.pdf",
+    "size_bytes": 1673014,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0581_Epileptic_Seizure_Detection_and_Prediction_for_Patient_Support.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0581_Epileptic_Seizure_Detection_and_Prediction_for_Patient_Support.pdf",
+    "size_bytes": 1133858,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0590_Automatic_Diagnosis_of_Epileptic_Seizures_in_EEG_Signals_Using_Fractal_Dimension_Features_and_Convolutional_Autoencoder_Method.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0590_Automatic_Diagnosis_of_Epileptic_Seizures_in_EEG_Signals_Using_Fractal_Dimension_Features_and_Convolutional_Autoencoder_Method.pdf",
+    "size_bytes": 12590285,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0615_Toward_interpretable_schizophrenia_detection_from_EEG_using_autoencoder_and_EfficientNet.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0615_Toward_interpretable_schizophrenia_detection_from_EEG_using_autoencoder_and_EfficientNet.pdf",
+    "size_bytes": 1986984,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0624_Cross_patient_seizure_detection_via_unsupervised_domain_adaptation_based_on_uncertainty_estimation.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0624_Cross_patient_seizure_detection_via_unsupervised_domain_adaptation_based_on_uncertainty_estimation.pdf",
+    "size_bytes": 1895674,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0633_Autoencoder_based_improved_deep_learning_approach_for_schizophrenic_EEG_signal_classification.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0633_Autoencoder_based_improved_deep_learning_approach_for_schizophrenic_EEG_signal_classification.pdf",
+    "size_bytes": 4932580,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0640_IoT_and_cloud_computing_based_automated_epileptic_seizure_detection_using_optimized_Siamese_convolutional_sparse_autoencoder_network.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0640_IoT_and_cloud_computing_based_automated_epileptic_seizure_detection_using_optimized_Siamese_convolutional_sparse_autoencoder_network.pdf",
+    "size_bytes": 2570353,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0647_A_hybrid_unsupervised_approach_toward_EEG_epileptic_spikes_detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0647_A_hybrid_unsupervised_approach_toward_EEG_epileptic_spikes_detection.pdf",
+    "size_bytes": 1321393,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0685_Privacy_preserving_multi_source_semi_supervised_domain_adaptation_for_seizure_prediction.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0685_Privacy_preserving_multi_source_semi_supervised_domain_adaptation_for_seizure_prediction.pdf",
+    "size_bytes": 1400813,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0707_Semi_Supervised_Seizure_Prediction_Model_Combining_Generative_Adversarial_Networks_and_Long_Short_Term_Memory_Networks.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0707_Semi_Supervised_Seizure_Prediction_Model_Combining_Generative_Adversarial_Networks_and_Long_Short_Term_Memory_Networks.pdf",
+    "size_bytes": 4090229,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "ALL-0709_Schizophrenia_induces_abnormal_frequency_dependent_patterns_of_dynamic_brain_network_reconfiguration_during_an_auditory_oddball_task.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\ALL-0709_Schizophrenia_induces_abnormal_frequency_dependent_patterns_of_dynamic_brain_network_reconfiguration_during_an_auditory_oddball_task.pdf",
+    "size_bytes": 18860940,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Alzheimers_Disease_Detection_in_EEG_Sleep_Signals.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Alzheimers_Disease_Detection_in_EEG_Sleep_Signals.pdf",
+    "size_bytes": 5182816,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "An_EEG-Based_Seizure_Prediction_Model_Encoding_Brain_Network_Temporal_Dynamics.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\An_EEG-Based_Seizure_Prediction_Model_Encoding_Brain_Network_Temporal_Dynamics.pdf",
+    "size_bytes": 3928694,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "An_Ensemble_Deep_Learning_Model_Using_CNN_LSTM_and_Autoencoder_for_EEG-Based_Parkinsons_Disease_Classification.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\An_Ensemble_Deep_Learning_Model_Using_CNN_LSTM_and_Autoencoder_for_EEG-Based_Parkinsons_Disease_Classification.pdf",
+    "size_bytes": 580319,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "An_Explainable_AI_Framework_Integrating_Variational_Sparse_Autoencoder_and_Random_Forest_for_EEG-Based_Epilepsy_Detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\An_Explainable_AI_Framework_Integrating_Variational_Sparse_Autoencoder_and_Random_Forest_for_EEG-Based_Epilepsy_Detection.pdf",
+    "size_bytes": 2015729,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Autoencoder-Based_iEEG_Signal_Classification_for_Accurate_Focal_and_Non-focal_Epilepsy_Detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Autoencoder-Based_iEEG_Signal_Classification_for_Accurate_Focal_and_Non-focal_Epilepsy_Detection.pdf",
+    "size_bytes": 453044,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Automated_and_Expert-Level_Identification_of_Interictal_Epileptiform_Discharges_with_AI-Powered_methods.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Automated_and_Expert-Level_Identification_of_Interictal_Epileptiform_Discharges_with_AI-Powered_methods.pdf",
+    "size_bytes": 1405941,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Classification_and_Detection_of_ADHD_using_Deep_Machine_Learning_Model.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Classification_and_Detection_of_ADHD_using_Deep_Machine_Learning_Model.pdf",
+    "size_bytes": 2234634,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "CLEP_Contrastive_Learning_for_Epileptic_Seizure_Prediction_Using_a_Spatio-Temporal-Spectral_Network.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\CLEP_Contrastive_Learning_for_Epileptic_Seizure_Prediction_Using_a_Spatio-Temporal-Spectral_Network.pdf",
+    "size_bytes": 4050105,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Combined_Anomaly_Features_and_Interictal_Epileptiform_Discharges_for_Effective_Seizure_Onset_Zone_Localization.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Combined_Anomaly_Features_and_Interictal_Epileptiform_Discharges_for_Effective_Seizure_Onset_Zone_Localization.pdf",
+    "size_bytes": 1101640,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Comparative_Analysis_of_Epileptic_Seizure_Detection_Using_Deep_Learning_Models.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Comparative_Analysis_of_Epileptic_Seizure_Detection_Using_Deep_Learning_Models.pdf",
+    "size_bytes": 600997,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Comparative_Analysis_of_Foundation_Models_for_EEG-Based_Alzheimers_Disease_Detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Comparative_Analysis_of_Foundation_Models_for_EEG-Based_Alzheimers_Disease_Detection.pdf",
+    "size_bytes": 922180,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Comparison_of_EEG_Preprocessing_Techniques_for_Complexity_Measures_in_Alzheimers_Disease_Detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Comparison_of_EEG_Preprocessing_Techniques_for_Complexity_Measures_in_Alzheimers_Disease_Detection.pdf",
+    "size_bytes": 1598932,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Composing_Graphical_Models_with_Generative_Adversarial_Networks_for_EEG_Signal_Modeling.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Composing_Graphical_Models_with_Generative_Adversarial_Networks_for_EEG_Signal_Modeling.pdf",
+    "size_bytes": 7791895,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Cross-cultural_Evaluation_of_Dementia_Passive_BCI_Neuro-biomarker_Candidates.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Cross-cultural_Evaluation_of_Dementia_Passive_BCI_Neuro-biomarker_Candidates.pdf",
+    "size_bytes": 2276806,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Cross-Domain_Classification_Model_With_Knowledge_Utilization_Maximization_for_Recognition_of_Epileptic_EEG_Signals.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Cross-Domain_Classification_Model_With_Knowledge_Utilization_Maximization_for_Recognition_of_Epileptic_EEG_Signals.pdf",
+    "size_bytes": 416869,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Decoding_Neurodevelopmental_Signatures_of_Autism_from_EEG_Using_Deep_Learning.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Decoding_Neurodevelopmental_Signatures_of_Autism_from_EEG_Using_Deep_Learning.pdf",
+    "size_bytes": 389450,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Depression_Analysis_Based_on_EEG_and_ECG_Signals.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Depression_Analysis_Based_on_EEG_and_ECG_Signals.pdf",
+    "size_bytes": 1875865,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Depression_Detection_Through_EEG_Signal_Analysis_A_Convolutional_Autoencoder_Deep_Learning_Model.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Depression_Detection_Through_EEG_Signal_Analysis_A_Convolutional_Autoencoder_Deep_Learning_Model.pdf",
+    "size_bytes": 1169258,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Detection_of_Epileptic_Seizures_With_Autoencoders_Working_With_Multiple_EEG_Frames.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Detection_of_Epileptic_Seizures_With_Autoencoders_Working_With_Multiple_EEG_Frames.pdf",
+    "size_bytes": 230017,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Developing_a_Robust_Model_to_Detect_Attention_Deficit_Hyperactivity_Disorder_Using_LS-SVM_and_EEG_brain_signals.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Developing_a_Robust_Model_to_Detect_Attention_Deficit_Hyperactivity_Disorder_Using_LS-SVM_and_EEG_brain_signals.pdf",
+    "size_bytes": 792258,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Development_of_EEG_Acquisition_Device_for_Human_Stress_Level_Monitoring_and_Analysis.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Development_of_EEG_Acquisition_Device_for_Human_Stress_Level_Monitoring_and_Analysis.pdf",
+    "size_bytes": 610783,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Diagnosis_of_Pediatrics_Epilepsy_Based_on_Graph_Analysis_of_Scalp_EEG_Applying_Mutual_Information.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Diagnosis_of_Pediatrics_Epilepsy_Based_on_Graph_Analysis_of_Scalp_EEG_Applying_Mutual_Information.pdf",
+    "size_bytes": 327469,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Discovery_of_Shared_Latent_Nonlinear_Effective_Connectivity_for_EEG-Based_Depression_Detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Discovery_of_Shared_Latent_Nonlinear_Effective_Connectivity_for_EEG-Based_Depression_Detection.pdf",
+    "size_bytes": 4007241,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Double_Discrete_Variational_Autoencoder_for_Epileptic_EEG_Signals_Classification.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Double_Discrete_Variational_Autoencoder_for_Epileptic_EEG_Signals_Classification.pdf",
+    "size_bytes": 3427691,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "EEG-Based_Detection_of_Focal_Seizure_Area_Using_FBSE-EWT_Rhythm_and_SAE-SVM_Network.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\EEG-Based_Detection_of_Focal_Seizure_Area_Using_FBSE-EWT_Rhythm_and_SAE-SVM_Network.pdf",
+    "size_bytes": 1448650,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "EEG_based_Parkinson_Detection_through_Supervised_Information_Enhanced_Contrastive_Learning.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\EEG_based_Parkinson_Detection_through_Supervised_Information_Enhanced_Contrastive_Learning.pdf",
+    "size_bytes": 1630170,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "EEG_Channel_Reduction_via_Autoencoder_for_Deep_Learning-based_Seizure_Forecasting.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\EEG_Channel_Reduction_via_Autoencoder_for_Deep_Learning-based_Seizure_Forecasting.pdf",
+    "size_bytes": 860339,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "EEG_Signal_Based_Epileptic_Seizure_Forecasting_Using_Deep_Learning_Models.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\EEG_Signal_Based_Epileptic_Seizure_Forecasting_Using_Deep_Learning_Models.pdf",
+    "size_bytes": 531762,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "End-to-End_Deep_Learning_Framework_for_Automated_Epilepsy_Diagnosis_from_EEG_Data.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\End-to-End_Deep_Learning_Framework_for_Automated_Epilepsy_Diagnosis_from_EEG_Data.pdf",
+    "size_bytes": 1230123,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Epileptic_EEG_Labeling_with_Anomaly_Detection_Machine_Learning_Algorithms.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Epileptic_EEG_Labeling_with_Anomaly_Detection_Machine_Learning_Algorithms.pdf",
+    "size_bytes": 6357762,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Epileptic_Seizure_Classification_using_Multidimensional_EEG_Spectrograms.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Epileptic_Seizure_Classification_using_Multidimensional_EEG_Spectrograms.pdf",
+    "size_bytes": 1245451,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Epileptic_Seizure_Detection_from_EEG_Signals_using_Autoencoder-based_Graph_Convolutional_Neural_Network.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Epileptic_Seizure_Detection_from_EEG_Signals_using_Autoencoder-based_Graph_Convolutional_Neural_Network.pdf",
+    "size_bytes": 561735,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Epileptic_Seizure_Detection_using_Denoising_Autoencoder.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Epileptic_Seizure_Detection_using_Denoising_Autoencoder.pdf",
+    "size_bytes": 586869,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Epileptic_Seizure_Prediction_Using_a_Deep_Hybrid_CNN-GAN_Model_on_EEG_Data.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Epileptic_Seizure_Prediction_Using_a_Deep_Hybrid_CNN-GAN_Model_on_EEG_Data.pdf",
+    "size_bytes": 1072138,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Epileptic_Seizure_Prediction_Using_Convolutional_Autoencoder_Based_Deep_Learning.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Epileptic_Seizure_Prediction_Using_Convolutional_Autoencoder_Based_Deep_Learning.pdf",
+    "size_bytes": 180600,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Epileptic_Seizure_Recognition_Using_Improved_Modes_Decomposition_and_Online_Sequential_Autoencoder_Multi-Kernel_Broad_Learning_System.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Epileptic_Seizure_Recognition_Using_Improved_Modes_Decomposition_and_Online_Sequential_Autoencoder_Multi-Kernel_Broad_Learning_System.pdf",
+    "size_bytes": 6290196,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Epileptic_Seizure_Recognition_using_Machine_Learning_Algorithms.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Epileptic_Seizure_Recognition_using_Machine_Learning_Algorithms.pdf",
+    "size_bytes": 439122,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Epileptic_Seizure_Recognition_Using_Reduced_Deep_Convolutional_Stack_Autoencoder_and_Improved_Kernel_RVFLN_From_EEG_Signals.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Epileptic_Seizure_Recognition_Using_Reduced_Deep_Convolutional_Stack_Autoencoder_and_Improved_Kernel_RVFLN_From_EEG_Signals.pdf",
+    "size_bytes": 6456063,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Explainable_Predictive_Modeling_for_EEG-Based_Epilepsy_Detection_Using_Sparse_Autoencoder_and_Random_Forest.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Explainable_Predictive_Modeling_for_EEG-Based_Epilepsy_Detection_Using_Sparse_Autoencoder_and_Random_Forest.pdf",
+    "size_bytes": 1227991,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Generative_AI_Enables_EEG_Data_Augmentation_for_Alzheimers_Disease_Detection_Via_Diffusion_Model.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Generative_AI_Enables_EEG_Data_Augmentation_for_Alzheimers_Disease_Detection_Via_Diffusion_Model.pdf",
+    "size_bytes": 2111166,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Glial_Modulation_of_Electrical_Rhythms_in_a_Neuroglial_Network_Model_of_Epilepsy.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Glial_Modulation_of_Electrical_Rhythms_in_a_Neuroglial_Network_Model_of_Epilepsy.pdf",
+    "size_bytes": 5330506,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "HFO_Detection_in_Epilepsy_A_Stacked_Denoising_Autoencoder_and_Sample_Weight_Adjusting_Factors-Based_Method.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\HFO_Detection_in_Epilepsy_A_Stacked_Denoising_Autoencoder_and_Sample_Weight_Adjusting_Factors-Based_Method.pdf",
+    "size_bytes": 1797426,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Hybrid_fusion_model_based_on_DBN_and_secondary_classifier_Multimodal_mild_depression_recognition_using_EEG_and_eye_movement.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Hybrid_fusion_model_based_on_DBN_and_secondary_classifier_Multimodal_mild_depression_recognition_using_EEG_and_eye_movement.pdf",
+    "size_bytes": 961753,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Identification_of_Acute_Preictal_Signatures_in_EEG_Using_Univariate_Linear_Analysis_and_Unsupervised_Clustering.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Identification_of_Acute_Preictal_Signatures_in_EEG_Using_Univariate_Linear_Analysis_and_Unsupervised_Clustering.pdf",
+    "size_bytes": 611197,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Identifying_Epilepsy_and_Epileptogenic_Zone_Using_Deep_Learning_Techniques.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Identifying_Epilepsy_and_Epileptogenic_Zone_Using_Deep_Learning_Techniques.pdf",
+    "size_bytes": 569646,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Improving_EEG-based_Alzheimers_Disease_Identification_with_Generative_Adversarial_Learning.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Improving_EEG-based_Alzheimers_Disease_Identification_with_Generative_Adversarial_Learning.pdf",
+    "size_bytes": 622764,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Integrating_Lemurs_Optimizer_with_Ensemble_Learning_Based_Epileptic_Seizure_Recognition_Using_EEG_Signals.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Integrating_Lemurs_Optimizer_with_Ensemble_Learning_Based_Epileptic_Seizure_Recognition_Using_EEG_Signals.pdf",
+    "size_bytes": 1105876,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Leakage-proof_multiview_EEG_pipeline_for_ADHD_classification_with_aperiodic-aware_Riemannian_robust_late-fusion_evaluation.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Leakage-proof_multiview_EEG_pipeline_for_ADHD_classification_with_aperiodic-aware_Riemannian_robust_late-fusion_evaluation.pdf",
+    "size_bytes": 1109762,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Learning_with_self-supervision_on_EEG_data.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Learning_with_self-supervision_on_EEG_data.pdf",
+    "size_bytes": 424500,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Logistic_Regression_Classifier_with_Hybrid_Dimensionality_Reduction_Techniques_for_Epilepsy_Detection_from_EEG_Signals.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Logistic_Regression_Classifier_with_Hybrid_Dimensionality_Reduction_Techniques_for_Epilepsy_Detection_from_EEG_Signals.pdf",
+    "size_bytes": 916027,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Long-short_term_memory_autoencoder_using_delta_with_beta_bands_of_EEG_enables_highly_accurate_prediction_of_seizure_outcome_in_Infantile_Epileptic_Spasms_Syndrome_of_unknown_etiology.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Long-short_term_memory_autoencoder_using_delta_with_beta_bands_of_EEG_enables_highly_accurate_prediction_of_seizure_outcome_in_Infantile_Epileptic_Spasms_Syndrome_of_unknown_etiology.pdf",
+    "size_bytes": 576208,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Machine_Learning_for_Neural_Decoding_Using_EEG_Signals_to_Detect_Freezing_of_Gait_in_Parkinsons_Patients.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Machine_Learning_for_Neural_Decoding_Using_EEG_Signals_to_Detect_Freezing_of_Gait_in_Parkinsons_Patients.pdf",
+    "size_bytes": 347696,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Mindchrono_A_Comparative_Study_of_Deep_Learning_Models_for_Eeg-based_Depression_Detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Mindchrono_A_Comparative_Study_of_Deep_Learning_Models_for_Eeg-based_Depression_Detection.pdf",
+    "size_bytes": 561018,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "MS-DAAN_A_Multi-Source_Dynamic_Adversarial_Adaptation_Network_for_EEG-Based_Depression_Recognition.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\MS-DAAN_A_Multi-Source_Dynamic_Adversarial_Adaptation_Network_for_EEG-Based_Depression_Recognition.pdf",
+    "size_bytes": 1683866,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Online_Seizure_Prediction_via_Fine-Tuning_and_Test-Time_Adaptation.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Online_Seizure_Prediction_via_Fine-Tuning_and_Test-Time_Adaptation.pdf",
+    "size_bytes": 3072250,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Pervasive_Seizure_Detection_via_One-Class_EEG_Modeling_with_Visual_Insights.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Pervasive_Seizure_Detection_via_One-Class_EEG_Modeling_with_Visual_Insights.pdf",
+    "size_bytes": 1028678,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "PPD_Recognition_based_on_Portable_EEG_Acquisition_and_Unsupervised_Clustering_Algorithm.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\PPD_Recognition_based_on_Portable_EEG_Acquisition_and_Unsupervised_Clustering_Algorithm.pdf",
+    "size_bytes": 1030693,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Predicting_Epileptic_Seizures_using_Ensemble_Method.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Predicting_Epileptic_Seizures_using_Ensemble_Method.pdf",
+    "size_bytes": 314701,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Preictal_onset_detection_through_unsupervised_clustering_for_epileptic_seizure_prediction.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Preictal_onset_detection_through_unsupervised_clustering_for_epileptic_seizure_prediction.pdf",
+    "size_bytes": 3007494,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "PsyNet_A_robust_Deep_Learning-based_framework_for_Detecting_Psychiatric_Disorders_using_EEG_signals.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\PsyNet_A_robust_Deep_Learning-based_framework_for_Detecting_Psychiatric_Disorders_using_EEG_signals.pdf",
+    "size_bytes": 1431892,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Real-Time_Eeg-Based_Epileptic_Seizure_Detection_by_One-Class_Classification_using_CNN-LSTM_and_STFT.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Real-Time_Eeg-Based_Epileptic_Seizure_Detection_by_One-Class_Classification_using_CNN-LSTM_and_STFT.pdf",
+    "size_bytes": 549118,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Sanjay_Balaji_2025_J._Neural_Eng._22_066011.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Sanjay_Balaji_2025_J._Neural_Eng._22_066011.pdf",
+    "size_bytes": 1315439,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "SeiAttentionNet_An_Epilepsy_Detection_Model_Using_Attention-based_Graph_Convolutional_Network.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\SeiAttentionNet_An_Epilepsy_Detection_Model_Using_Attention-based_Graph_Convolutional_Network.pdf",
+    "size_bytes": 1283340,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Seizure_Detection_Framework_via_Multisubject_Dynamic_Adaptation_and_Structural_Clustering.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Seizure_Detection_Framework_via_Multisubject_Dynamic_Adaptation_and_Structural_Clustering.pdf",
+    "size_bytes": 3068918,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Self-Supervised EEG Representation Learning with Contrastive Predictive Coding for Post-Stroke Patients(科研通-ablesci.com).pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Self-Supervised EEG Representation Learning with Contrastive Predictive Coding for Post-Stroke Patients(科研通-ablesci.com).pdf",
+    "size_bytes": 1420889,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Semi-Supervised_Domain-Adaptive_Seizure_Prediction_via_Feature_Alignment_and_Consistency_Regularization.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Semi-Supervised_Domain-Adaptive_Seizure_Prediction_via_Feature_Alignment_and_Consistency_Regularization.pdf",
+    "size_bytes": 2145430,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Semi-Supervised_Gaussian_Mixture_Variational_Autoencoder_with_Graph_Representation_for_Epileptic_Seizure_Detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Semi-Supervised_Gaussian_Mixture_Variational_Autoencoder_with_Graph_Representation_for_Epileptic_Seizure_Detection.pdf",
+    "size_bytes": 1793687,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Shallow_Sparse_Autoencoder_Based_Epileptic_Seizure_Prediction.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Shallow_Sparse_Autoencoder_Based_Epileptic_Seizure_Prediction.pdf",
+    "size_bytes": 1472442,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Spectral_and_Graph_Based_Deep_Learning_Models_for_Schizophrenia_Detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Spectral_and_Graph_Based_Deep_Learning_Models_for_Schizophrenia_Detection.pdf",
+    "size_bytes": 1762969,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Timothy_Aboyeji_2024_J._Neural_Eng._21_056040.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Timothy_Aboyeji_2024_J._Neural_Eng._21_056040.pdf",
+    "size_bytes": 3608602,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Transfer_Learning_of_EEG_for_Analysis_of_Interictal_Epileptiform_Discharges.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Transfer_Learning_of_EEG_for_Analysis_of_Interictal_Epileptiform_Discharges.pdf",
+    "size_bytes": 453846,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "U-Net_Based_Estimation_of_Functional_Connectivity_from_Time_Series_Multi-Channel_EEG_from_Schizophrenia_Patients.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\U-Net_Based_Estimation_of_Functional_Connectivity_from_Time_Series_Multi-Channel_EEG_from_Schizophrenia_Patients.pdf",
+    "size_bytes": 1072844,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Unsupervised_Deep_Embedding_for_Robust_Epileptic_Seizure_Detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Unsupervised_Deep_Embedding_for_Robust_Epileptic_Seizure_Detection.pdf",
+    "size_bytes": 3231631,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Unsupervised_Feature_Representation_Based_on_Deep_Boltzmann_Machine_for_Seizure_Detection.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Unsupervised_Feature_Representation_Based_on_Deep_Boltzmann_Machine_for_Seizure_Detection.pdf",
+    "size_bytes": 27916209,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Unsupervised_Seizure_Detection_in_Eeg_Using_Long_Short_Term_Memory_Network_and_Clustering.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Unsupervised_Seizure_Detection_in_Eeg_Using_Long_Short_Term_Memory_Network_and_Clustering.pdf",
+    "size_bytes": 522677,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Using_Hand-Crafted_and_Learned_EEG_Features_for_the_Detection_of_Epileptic_Seizures.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Using_Hand-Crafted_and_Learned_EEG_Features_for_the_Detection_of_Epileptic_Seizures.pdf",
+    "size_bytes": 249970,
+    "ext": ".pdf"
+  },
+  {
+    "filename": "Wang_2023_J._Neural_Eng._20_066002.pdf",
+    "path": "D:\\ZZZ\\Document\\paper\\Wang_2023_J._Neural_Eng._20_066002.pdf",
+    "size_bytes": 1731316,
+    "ext": ".pdf"
+  }
+]

@@ -12,7 +12,14 @@ _OUTPUT_FIELDS = [
 
 
 class MilvusVectorStore:
-    def __init__(self, uri: str, collection: str, dimension: int, token: str = ""):
+    def __init__(
+        self,
+        uri: str,
+        collection: str,
+        dimension: int,
+        token: str = "",
+        analyzer: str = "chinese",
+    ):
         try:
             from pymilvus import MilvusClient
         except ImportError as exc:
@@ -20,6 +27,11 @@ class MilvusVectorStore:
         self.client = MilvusClient(uri=uri, **({"token": token} if token else {}))
         self.collection = collection
         self.dimension = dimension
+        self.analyzer = analyzer
+
+    def analyzer_params(self) -> dict[str, Any]:
+        """Return Milvus 2.6 analyzer configuration for the content BM25 field."""
+        return {"type": self.analyzer}
 
     def ensure_collection(self) -> None:
         from pymilvus import DataType, Function, FunctionType
@@ -44,7 +56,7 @@ class MilvusVectorStore:
         schema.add_field(field_name="document_id", datatype=DataType.VARCHAR, max_length=64)
         schema.add_field(
             field_name="content", datatype=DataType.VARCHAR, max_length=16384,
-            enable_analyzer=True, analyzer_params={"type": "standard"},
+            enable_analyzer=True, analyzer_params=self.analyzer_params(),
         )
         schema.add_field(field_name="title", datatype=DataType.VARCHAR, max_length=1024)
         schema.add_field(field_name="source", datatype=DataType.VARCHAR, max_length=512)

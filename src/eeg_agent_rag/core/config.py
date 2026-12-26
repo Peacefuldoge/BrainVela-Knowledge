@@ -9,9 +9,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="RAG_", env_file=".env", extra="ignore")
 
+    vector_backend: Literal["milvus", "local"] = "milvus"
     milvus_uri: str = "http://localhost:19530"
     milvus_token: str = ""
     milvus_collection: str = "eeg_rag_v1"
+    bm25_analyzer: Literal["chinese", "standard", "english"] = "chinese"
     sqlite_path: Path = Path("data/rag.sqlite3")
     upload_max_mb: int = Field(default=20, ge=1, le=200)
     chunk_size: int = Field(default=1000, ge=128, le=3000)

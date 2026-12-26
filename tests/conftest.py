@@ -9,6 +9,7 @@ from eeg_agent_rag.pipelines.answer import AnswerService
 from eeg_agent_rag.pipelines.indexing import IndexingService
 from eeg_agent_rag.pipelines.retrieval import RetrievalService
 from eeg_agent_rag.retrieval.rerank import NoopReranker
+from eeg_agent_rag.retrieval.tokenize import tokenize_text
 from eeg_agent_rag.schemas.models import RetrievalHit
 from eeg_agent_rag.storage.metadata import DocumentRegistry
 
@@ -30,6 +31,7 @@ class FakeMilvus:
 
     def search(self, query, vector, mode, limit, year_from=None, year_to=None, source=None):
         hits = []
+        q_tokens = set(tokenize_text(query))
         for row in self.rows.values():
             if (year_from is not None and row["year"] < year_from) or (
                 year_to is not None and row["year"] > year_to
@@ -37,13 +39,14 @@ class FakeMilvus:
                 continue
             if source and row["source"] != source:
                 continue
-            score = float(len(set(query.lower().split()) & set(row["content"].lower().split())))
+            score = float(len(q_tokens & set(tokenize_text(row["content"]))))
             if mode == "dense":
                 score += 0.01
             hits.append(RetrievalHit(
                 chunk_id=row["id"], document_id=row["document_id"],
                 content=row["content"], title=row["title"], source=row["source"],
-                doi=row["doi"], year=row["year"], page=row["page"], score=score,
+                doi=row["doi"], year=row["year"], page=row["page"],
+                section=row.get("section", ""), score=score,
             ))
         return sorted(hits, key=lambda h: h.score, reverse=True)[:limit]
 

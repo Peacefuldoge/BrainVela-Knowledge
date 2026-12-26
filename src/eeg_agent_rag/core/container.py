@@ -10,13 +10,14 @@ from eeg_agent_rag.pipelines.answer import AnswerService
 from eeg_agent_rag.pipelines.indexing import IndexingService
 from eeg_agent_rag.pipelines.retrieval import RetrievalService
 from eeg_agent_rag.retrieval.rerank import CrossEncoderReranker, NoopReranker
+from eeg_agent_rag.storage.local import LocalSQLiteVectorStore
 from eeg_agent_rag.storage.metadata import DocumentRegistry
 from eeg_agent_rag.storage.milvus import MilvusVectorStore
 
 
 @dataclass
 class Services:
-    vectors: MilvusVectorStore
+    vectors: object
     registry: DocumentRegistry
     indexing: IndexingService
     retrieval: RetrievalService
@@ -34,10 +35,16 @@ def build_services(config: Settings) -> Services:
         if config.rerank_provider == "none"
         else CrossEncoderReranker(config.rerank_model, config.embedding_device)
     )
-    vectors = MilvusVectorStore(
-        config.milvus_uri, config.milvus_collection,
-        embedder.dimension, config.milvus_token,
-    )
+    if config.vector_backend == "local":
+        vectors = LocalSQLiteVectorStore(
+            config.sqlite_path, config.milvus_collection, embedder.dimension
+        )
+    else:
+        vectors = MilvusVectorStore(
+            config.milvus_uri, config.milvus_collection,
+            embedder.dimension, config.milvus_token,
+            analyzer=config.bm25_analyzer,
+        )
     vectors.ensure_collection()
     registry = DocumentRegistry(config.sqlite_path)
     indexing = IndexingService(
