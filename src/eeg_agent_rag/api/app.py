@@ -21,7 +21,7 @@ from eeg_agent_rag.schemas.models import (
 
 def create_app(config: Settings | None = None, services: Services | None = None) -> FastAPI:
     app = FastAPI(
-        title="EEG-Agent-RAG", version="0.1.0",
+        title="EEG-Agent-RAG", version="0.4.2",
         description="Standalone, citation-aware Milvus 2.6 hybrid-RAG API",
     )
     app.state.config = config or Settings()

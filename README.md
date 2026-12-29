@@ -3,7 +3,7 @@
 **独立、可供 EEG Agent 复用的 Milvus 混合检索 RAG 服务**  
 `FastAPI + Milvus 2.6 + BGE-M3 + BM25 + RRF + (optional) CrossEncoder + Qwen3/vLLM`
 
-> Status: engineering-oriented starter release v0.1.0. It includes offline automated tests,
+> Status: engineering-oriented starter release v0.4.2. It includes offline automated tests,
 > but this release has **not** been live-verified against Docker Milvus or a GPU model server
 > in its packaging environment. It is not a clinical diagnosis system.
 
