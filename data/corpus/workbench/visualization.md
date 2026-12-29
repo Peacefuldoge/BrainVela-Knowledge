@@ -64,3 +64,45 @@
 固定视图会记录文件指纹、窗口、通道和显示参数。重新打开或导出时需能读取原文件且内容未变。并排查看时先核对通道、单位、窗长、参考方式和频段。共用纵轴有利于检查相对幅度，无法保证采集条件一致。保存 PNG 或导出离线报告前，核对选中的图层和窗口。
 
 依据 Core 0.4.1 工作台修订版的 eeg_agent/preview.py（signal_preview）及 UI 的 workbench.py、views.py 和 compare.jsx。
+
+# transform_eeg 原始连续信号、分窗 NPZ 与未标定 TXT 计数
+
+11 种单通道变换可直接处理未分段的原始记录。`visualize_eeg` 提供 17 种窗口图。`channel` 默认首个 EEG 通道。连续记录用 `window=0`，分窗 API 窗号从 0 起。`start_sec` 从记录或当前窗开头计秒，默认 `duration_sec=2`，不跨窗。默认不去趋势。三列 TXT（`*_still.txt`）没有采样率和标定，用 `start_sample=0`、`sample_count=1000` 取计数，界面从 1 编号。默认减均值，频率单位为周期/采样点。片段限 32 至 65536 点，模态分解及 HHT 最多 16384 点。
+
+依据 Core 0.4.2 的 eeg_agent/schema.py 和 transforms.py。
+
+# FFT 补零和频率分辨率、STFT 窗长与重叠
+
+`transform_eeg` 的快速傅里叶变换 FFT 默认用矩形窗。电压信号的单边振幅谱为 µV，功率谱密度为 µV²/Hz。读取相位前检查 `phase_valid`。FFT 和 STFT 的 `n_fft=0` 跟随实际窗长，补零只加密频点，无法提高真实频率分辨率。想看振荡出现的时段，用短时傅里叶变换 STFT。默认 Hann 窗，`window_seconds=0.5`、`overlap=0.75`，只算完整窗。末尾未纳入点数见 `unused_samples`。未标定计数用 `window_samples`，默认 128 点。
+
+依据 Core 0.4.2 的 eeg_agent/transform_spectral.py 和 docs/transform-spectral.zh-CN.md。
+
+# CWT 与 Morlet 小波时频图的颜色和边缘效应
+
+`transform_eeg` 的连续小波变换 CWT 默认采用 `cmor1.5-1.0`。Morlet 的周期数 `cycles` 默认 6，增大可改善频率区分，时间定位会变粗。电压信号按 `fmin_hz` 到 `fmax_hz` 线性取点，`n_freqs` 默认 48。默认下限 2 Hz，上限取 45 Hz 和采样率的 0.4 倍中较小者。未标定计数用 `fmin_cps` 和 `fmax_cps`。颜色表示复系数模平方，不能按功率谱密度积分。若两端的 `edge_margin_s` 范围重叠，试着延长片段或提高最低频率。
+
+依据 Core 0.4.2 的 eeg_agent/transform_spectral.py 和 docs/transform-spectral.zh-CN.md。
+
+# DWT 离散小波与 WPD 小波包的层数、节点和重构
+
+`transform_eeg` 的 DWT、WPD 默认用 `wavelet=db4`、`mode=periodization`。`level=0` 自动取最高可用层数与 4 的较小值，手动最多 8 层且受小波基和片段长度限制。DWT 分别重构近似分量和各层细节。WPD 的末层节点按频率从低到高排序，`node_index` 从 0 开始，默认 `-1` 自动选系数能量最大的节点。单节点重构只保留该部分，完整重构使用全部系数。各频带边界是标称值。对称延拓或长度无法整分时，边界系数可能改变能量总和。
+
+依据 Core 0.4.2 的 eeg_agent/transform_spectral.py 和 docs/transform-spectral.zh-CN.md。
+
+# EMD、EEMD 与 CEEMDAN 的加噪、IMF 和残差
+
+`transform_eeg` 的经验模态分解 EMD 提取本征模态函数（IMF）和残差。默认 `max_imfs=5`、`max_siftings=50`。EEMD 按输入标准差设置噪声强度，再对多次分解的同阶 IMF 求平均。CEEMDAN 逐阶自适应加噪。两种集合方法默认 `noise_ratio=0.05`、`trials=8`、`seed=42`。片段限 32 至 16384 点，集合次数乘以点数不超过 262144。各 IMF 加残差可重建分析片段。模态可能混叠，重建误差小不能证明各分量独立，分量能量之和也未必等于输入能量。
+
+依据 Core 0.4.2 的 eeg_agent/transform_emd.py 和 docs/transform-emd.zh-CN.md。
+
+# Hilbert 包络、HHT 瞬时频率的零值与边际谱
+
+`transform_eeg` 的 Hilbert 适合查看窄带信号的包络和展开相位。希尔伯特–黄变换 HHT 默认 `decomposition=emd`，逐个 IMF 分析，残差不入谱。先看 `frequency_valid`，标记为 0 时瞬时频率数组中的零仅占位。端点、低幅及其邻域、负频和超出奈奎斯特范围的点会被剔除。默认 `min_amplitude_ratio=0.001`，`frequency_bins=64`。电压信号的边际谱按频率箱累计有效包络的时间积分，单位 µV·s，不能当作功率谱密度。
+
+依据 Core 0.4.2 的 eeg_agent/transform_emd.py 和 docs/transform-emd.zh-CN.md。
+
+# compare_transforms 变换结果对照、差值与导出
+
+把两次 `transform_eeg` 的 `transform_ref` 分别传给 `compare_transforms` 的 `left` 和 `right`。方法、采样率、点数、去趋势、变换版本及方法参数一致时，数值差为右减左（B − A）。条件不同时分别列读数。起点不同不会自动对齐事件。未标定计数不能和电压直接对照。工作台变换报告包内 `primary.csv` 只含主图数值，`transform.json` 记录参数和校验值，`coefficients.npz` 含完整数组与分析片段。分享前核对授权及记录标识。
+
+依据 Core 0.4.2 的 eeg_agent/transform_compare.py、transforms.py 和 UI 的 eeg_agent_ui/outputs.py。

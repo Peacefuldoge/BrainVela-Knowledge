@@ -1,6 +1,6 @@
 # 在本机运行工作台知识库
 
-本地检索使用 SQLite、关键词匹配与 1024 维 hashing。安装好依赖后，无需 Docker、GPU、模型服务或论文下载。默认语料包含 5 份工作台指南的 48 个章节及 4 篇方法论文的中文摘要，共 9 份文档、52 个章节。
+本地检索使用 SQLite、关键词匹配与 1024 维 hashing。安装好依赖后，无需 Docker、GPU、模型服务或论文下载。默认语料包含 5 份工作台指南的 55 个章节及 4 篇方法论文的中文摘要，共 9 份文档、59 个章节。
 
 | 使用目的 | 启动方式 | 索引与连接 |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Write-Output $env:RAG_SQLITE_PATH
 
 ## 3. 独立评测与服务启动
 
-在同一终端保留上述环境变量。默认分块设置应得到 9 个 completed 文档、52 个片段，failed 为空。先对固定题集和另行收集的问法分别评测，再启动服务。
+在同一终端保留上述环境变量。默认分块设置应得到 9 个 completed 文档、59 个片段，failed 为空。先对固定题集和另行收集的问法分别评测，再启动服务。
 
 ```powershell
 foreach ($set in 'workbench_eval','workbench_paraphrase_eval') {
@@ -93,12 +93,14 @@ eeg-agent-web
 | `eeg-workbench` | [预处理](../data/corpus/workbench/preprocessing.md)、[质控](../data/corpus/workbench/quality.md)、[频谱与连接、特征](../data/corpus/workbench/analysis.md)、[图种与预览](../data/corpus/workbench/visualization.md)、[批次与数据集](../data/corpus/workbench/datasets.md) | 依章节查看 Core 对应文件和函数。2026 为项目说明编写年份。默认参数还需以已安装版本为准 |
 | `eeg-methods` | [Nolte 等的虚部相干研究](https://doi.org/10.1016/j.clinph.2004.04.029)、[Vinck 等的 wPLI 研究](https://doi.org/10.1016/j.neuroimage.2011.01.055)、[EEG-BIDS](https://doi.org/10.1038/s41597-019-0104-8)、[COBIDAS MEEG](https://doi.org/10.1038/s41593-020-00709-0) | 中文独立摘要附原文链接。年份和 DOI 指向论文，MIT 仅适用于本项目摘要。Markdown 的第 1 页代表说明文件，无法用于定位论文原文页码 |
 
-项目说明核对了 EEG-Agent-Core 0.4.1 的 `8febe07` 基线及 2026-12-29 工作台修订。带“工作台修订版”标记的交互预览、按快照重试和新版配置依赖对应代码。软件包版本、预处理算法版本和元数据 schema 分别记录。新旧版本都可能显示为 0.4.1，请结合实际文件和工具注册表复核。检索结果用于核对方法与操作，无法单独判定信号改善或提供诊断。
+原有指南核对了 EEG-Agent-Core 0.4.1 的 `8febe07` 基线及 2026-12-29 工作台修订。带“工作台修订版”标记的交互预览、按快照重试和新版配置依赖对应代码。软件包版本、预处理算法版本和元数据 schema 分别记录。
+
+[信号变换与对照](../data/corpus/workbench/visualization.md)新增 7 节，依据 Core 0.4.2 的 `transform_eeg`、`compare_transforms` 及配套工作台。可搜索“未标定计数怎么选采样点”或“HHT 瞬时频率的零值”。旧索引需重新构建，才能检索到新增内容。检索结果用于核对方法与操作，无法单独判定信号改善或提供诊断。
 
 默认构建不读取旧论文目录、索引 CSV、受试者数据、项目历史或个人笔记。可选参数 `--include-mne` 导出已安装 MNE 的 API 文档，`--core-root <Core 仓库目录>` 额外复制五份指定 Core 文档。历史文档可能含旧参数和路径示例，混入前请先审阅并使用另一份索引。显式指定其他 `--corpus-dir` 会递归导入该目录中支持的文档，请先用 `--dry-run` 确认范围。
 
 ## 5. 解释评测结果
 
-[52 道固定问题](../data/sample/workbench_eval.jsonl) 每题标注一个目标章节，用 `relevant_sections` 中的 `title#section` 定位。另有 [8 个改写问法](../data/sample/workbench_paraphrase_eval.jsonl) 用于单独复验。两组题针对同一批资料，回归结果见[测试记录](../TESTING.md)。旧版 `relevant_chunk_ids` 仍适用。报告 details 同时列出返回章节和片段 ID。重复章节保留所占名次，nDCG 只记一次。同主题下其他章节也可能有帮助。
+[52 道固定问题](../data/sample/workbench_eval.jsonl) 每题标注一个目标章节，用 `relevant_sections` 中的 `title#section` 定位。另有 [8 个改写问法](../data/sample/workbench_paraphrase_eval.jsonl) 用于单独复验。[测试记录](../TESTING.md) 中的原始评测使用新增变换章节前的 52 个片段。新增章节另有 [9 个变换检索问题](../tests/test_workbench_corpus.py)。旧版 `relevant_chunk_ids` 仍适用。报告 details 同时列出返回章节和片段 ID。重复章节保留所占名次，nDCG 只记一次。同主题下其他章节也可能有帮助。
 
 hashing 只是词项的散列表示。本地 sparse 和 hashing 检索要求有关键词重合，避免仅因向量碰撞就返回证据。默认中文分词使用双字词和单字，若安装了 jieba 会改变分词与排序。查不到时可尝试具体参数名或换用短语。得分不能解释为可信程度或临床证据等级。

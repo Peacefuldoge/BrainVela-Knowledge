@@ -84,6 +84,33 @@ def test_workbench_returns_traceable_task_excerpt(index_path, query, term):
         assert not hit["doi"]  # Project notes have no publication DOI.
 
 
+@pytest.mark.parametrize(("query", "term"), [
+    ("原始连续信号和分窗 NPZ 怎么选通道和分析起点？", "start_sec"),
+    ("未标定的三列计数 still.txt 能按采样点做信号变换吗？", "start_sample"),
+    ("FFT 补零后频率分辨率会提高吗？", "n_fft"),
+    ("短时傅里叶 STFT 重叠多少，末尾如何处理？", "overlap"),
+    ("CWT 和 Morlet 时频图的颜色能当功率谱密度吗？", "edge_margin_s"),
+    ("WPD 小波包怎样选节点重构？", "node_index"),
+    ("EEMD 与 CEEMDAN 加噪和 IMF 残差怎么解释？", "noise_ratio"),
+    ("HHT 瞬时频率出现零值，边际谱怎么算？", "frequency_valid"),
+    ("compare_transforms 变换差值方向和导出哪些数组？", "coefficients.npz"),
+])
+def test_transform_guides_retrieve_local_versioned_excerpts(index_path, query, term):
+    with TestClient(create_app(local_config(index_path))) as client:
+        response = client.post("/v1/retrieve", json={
+            "source": "eeg-workbench", "query": query, "top_k": 3,
+        })
+        assert response.status_code == 200
+        hits = response.json()["results"]
+        # Keep the method, parameter and implementation source in the Agent's short excerpt.
+        matches = [h for h in hits if h["title"] == "visualization" and term in h["content"][:400]]
+        assert matches, [(h["section"], h["content"][:60]) for h in hits]
+        hit = matches[0]
+        assert hit["source"] == "eeg-workbench" and hit["section"] and not hit["doi"]
+        assert "Core 0.4.2" in hit["content"][:400] and ".py" in hit["content"][:400]
+        assert hit["chunk_id"].startswith(hit["document_id"] + ":")
+
+
 @pytest.mark.parametrize(("query", "doi", "year"), [
     ("Vinck wPLI", "10.1016/j.neuroimage.2011.01.055", 2011),
     ("Nolte 虚部相干", "10.1016/j.clinph.2004.04.029", 2004),
