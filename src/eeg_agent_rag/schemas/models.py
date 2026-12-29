@@ -59,5 +59,6 @@ class AnswerResponse(BaseModel):
 
 class HealthResponse(BaseModel):
     status: str
+    backend: Literal["local"] | None = None
     milvus: str
     collection: str

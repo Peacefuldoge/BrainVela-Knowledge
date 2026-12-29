@@ -1,0 +1,52 @@
+{"query":"预处理后的三维 NPZ 还能送进 load_raw 吗？","relevant_sections":["preprocessing#连续二维 NPZ 与三维窗口数据"]}
+{"query":"NPY 没有采样率，V 和 uV 如何换算？","relevant_sections":["preprocessing#采样率缺失与电压单位换算"]}
+{"query":"窗长 2 秒时如何设置一半重叠？","relevant_sections":["preprocessing#预处理窗长与步长"]}
+{"query":"降采样到 100 Hz 时默认陷波为何报错？","relevant_sections":["preprocessing#带通滤波、工频陷波与重采样"]}
+{"query":"没有 EOG，ICA 的 auto 和 proxy 如何选择？","relevant_sections":["preprocessing#ICA 去眼电的开关与建议参数"]}
+{"query":"source_map 的方向是目标通道指向源通道吗？","relevant_sections":["preprocessing#通道选择、映射和插值"]}
+{"query":"事件 TSV 的 onset 和 duration 用什么单位？","relevant_sections":["preprocessing#注释与事件分段"]}
+{"query":"快速 QC 是遍历全记录还是只看开头？","relevant_sections":["quality#快速质控的抽样范围"]}
+{"query":"平坦坏导和异常高幅的筛查阈值是多少？","relevant_sections":["quality#坏导、平坦与高幅值阈值"]}
+{"query":"为什么看不到 60 Hz 的 line_noise_ratios？","relevant_sections":["quality#工频噪声比缺失"]}
+{"query":"not_comparable 时还能比较处理前后吗？","relevant_sections":["quality#配对质控与不可比较"]}
+{"query":"配对报告 RMS 下降能说明信号改善吗？","relevant_sections":["quality#配对报告的变化量与幸存者偏差"]}
+{"query":"LOW_RETENTION 和完全没有保留窗有什么差别？","relevant_sections":["quality#保留率过低或全部剔窗"]}
+{"query":"旧版输出找不到 output_metadata.json 和配对 QC 文件怎么办？","relevant_sections":["quality#旧版本缺少配对报告和元数据"]}
+{"query":"Welch PSD 的单位和频点间隔怎么读？","relevant_sections":["analysis#Welch 功率谱密度与频率分辨率"]}
+{"query":"relative_power_alpha 的 0.2 等于百分之几？","relevant_sections":["analysis#相对功率的分母频带与百分比"]}
+{"query":"提取 34 个特征后怎样找到 CSV 和特征名称？","relevant_sections":["analysis#34 项特征和 CSV 导出"]}
+{"query":"Gaussian DE 和 spectral_entropy 一样吗？","relevant_sections":["analysis#微分熵与谱熵的区别"]}
+{"query":"imcoh 的正负号和 Pearson 相关系数有何不同？","relevant_sections":["analysis#Pearson 相关、相干和虚部相干"]}
+{"query":"wPLI 和 PLI 哪个按互谱虚部加权？","relevant_sections":["analysis#PLV、PLI 和 wPLI 的权重差异"]}
+{"query":"SciPy 和 MNE 连接后端的频带平均结果为何不一致？","relevant_sections":["analysis#连接分析的 SciPy 和 MNE 后端"]}
+{"query":"能一次导出 17 张图和 HTML 吗？","relevant_sections":["visualization#全部 17 种图与 HTML 报告"]}
+{"query":"stacked_traces 的偏移能当作电压差吗？","relevant_sections":["visualization#波形叠加与堆叠图"]}
+{"query":"FFT 幅度谱和 spectrogram 颜色分别是什么单位？","relevant_sections":["visualization#PSD、FFT 和时频图"]}
+{"query":"bandpower_map 地形图提示缺少电极位置怎么办？","relevant_sections":["visualization#频带功率地形图没有电极坐标"]}
+{"query":"fc_heatmap 用的是预存相关还是本次分析的 wPLI？","relevant_sections":["visualization#连接热图与新算的 wPLI 矩阵"]}
+{"query":"fc_network 为什么只显示部分边，节点强度怎么算？","relevant_sections":["visualization#连接圆图、网络图、节点强度与分布"]}
+{"query":"画完 channel_qc 是不是就执行了快速质控？","relevant_sections":["visualization#RMS 和通道质控图"]}
+{"query":"批量任务超过十个文件，怎样查第十一条的失败错误？","relevant_sections":["datasets#批处理失败文件与完整清单"]}
+{"query":"重跑批次时为什么 cache_hit 变了？","relevant_sections":["datasets#批次恢复和缓存命中"]}
+{"query":"如何 dry-run 预览专用数据集的多种窗长配置？","relevant_sections":["datasets#通用目录批处理与数据集专用脚本"]}
+{"query":"HBN 与 MODMA 怎样从 HydroCel 映射成 26 路？","relevant_sections":["datasets#HBN 和 MODMA 的 26 通道映射"]}
+{"query":"TDBRAIN_V3_2 的索引 CSV 需要哪些字段？","relevant_sections":["datasets#TDBRAIN 索引缺失与发布版本"]}
+{"query":"LEMON 里 S200 和 S210 哪个是闭眼？","relevant_sections":["datasets#PRED_CT 与 LEMON 的输入和状态"]}
+{"query":"不同版本对照出现 no_common_windows 如何理解？","relevant_sections":["datasets#跨数据集和版本对照"]}
+{"query":"可以把输出元数据直接作为 BIDS 的 EEG 文件吗？","relevant_sections":["datasets#共享报告与 BIDS 元数据"]}
+{"query":"大文件读取超限时减少 max_windows 有用吗？","relevant_sections":["visualization#压缩 NPZ 过大与预览限制"]}
+{"query":"预览图只显示 1000 个点，波形抽点会改变峰峰值吗？","relevant_sections":["visualization#交互波形抽点和单窗矩阵"]}
+{"query":"跨记录的 psd_js 和 fc_mae 用什么衡量差异？","relevant_sections":["datasets#跨记录 PSD 的 JS 散度与 FC 误差"]}
+{"query":"重试失败任务时匹配 snapshot 有什么用？","relevant_sections":["datasets#批次预检与重试失败任务"]}
+{"query":"Vinck 关于 wPLI 和体积传导的论文","relevant_sections":["Vinck et al. · wPLI#wPLI 与体积传导的影响"]}
+{"query":"Nolte 提出用虚部相干研究什么问题？","relevant_sections":["Nolte et al. · 虚部相干#虚部相干与瞬时混合"]}
+{"query":"Pernet 的 EEG-BIDS 论文如何组织记录？","relevant_sections":["Pernet et al. · EEG-BIDS#EEG-BIDS 如何组织数据与元数据"]}
+{"query":"OHBM COBIDAS MEEG 的可重复性报告建议","relevant_sections":["Pernet et al. · COBIDAS MEEG#COBIDAS MEEG 研究报告与可重复性"]}
+{"query":"为什么两个未命名的 NPY 都有 EEG1 却无法跨记录匹配？","relevant_sections":["preprocessing#自动通道编号与转置的二维信号"]}
+{"query":"Agent 审批修改几次，超过十分钟怎么办？","relevant_sections":["preprocessing#审批修改、拒绝和过期"]}
+{"query":"配对报告 SHA256 不匹配还能导出原先的读数吗？","relevant_sections":["quality#核验配对报告与历史读数"]}
+{"query":"频谱只有 2048 个显示频点，高采样率会漏掉主峰吗？","relevant_sections":["visualization#高采样率频谱的显示频点"]}
+{"query":"如何固定视图并排查看两个波形？","relevant_sections":["visualization#固定视图与并排查看"]}
+{"query":"split FIF 为什么不能只导入第一个分片？","relevant_sections":["datasets#分片 FIF 和外部配套文件"]}
+{"query":"进程意外退出后还有空的锁文件，如何恢复任务？","relevant_sections":["datasets#进程中断后恢复任务"]}
+{"query":"S1 会变化，在哪里找原始片段编号 chunk_id？","relevant_sections":["analysis#如何回查检索证据"]}

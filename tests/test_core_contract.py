@@ -38,6 +38,7 @@ CORE_EXPECTED_DOCUMENT_FIELDS = {
 def _make_client(components, api_key: str = "") -> TestClient:
     config = Settings(
         _env_file=None,
+        vector_backend="milvus",
         embedding_provider="hashing",
         embedding_dimension=64,
         api_key=api_key,

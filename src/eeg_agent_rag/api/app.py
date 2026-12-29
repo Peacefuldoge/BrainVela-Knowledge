@@ -43,15 +43,20 @@ def create_app(config: Settings | None = None, services: Services | None = None)
         if expected and (not x_api_key or not secrets.compare_digest(x_api_key, expected)):
             raise HTTPException(status_code=401, detail="Invalid API key")
 
-    @app.get("/health", response_model=HealthResponse)
+    @app.get("/health", response_model=HealthResponse, response_model_exclude_none=True)
     def health(services: Services = Depends(get_services)):
+        backend = app.state.config.vector_backend
         try:
             ready = services.vectors.ping()
         except Exception as exc:
-            raise HTTPException(status_code=503, detail="Milvus health check failed") from exc
+            raise HTTPException(status_code=503, detail=f"{backend} health check failed") from exc
         if not ready:
             raise HTTPException(status_code=503, detail="Collection not ready")
-        return HealthResponse(status="ok", milvus="connected", collection=app.state.config.milvus_collection)
+        return HealthResponse(
+            status="ok", collection=app.state.config.milvus_collection,
+            backend="local" if backend == "local" else None,
+            milvus="connected" if backend == "milvus" else "disabled",
+        )
 
     @app.post("/v1/documents", response_model=DocumentInfo, dependencies=[Depends(check_key)])
     async def upload_document(

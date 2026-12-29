@@ -1,2 +1,2 @@
-{"query": "What quality-control checks are useful for EEG?", "relevant_chunk_ids": ["8adc57872c9b0b9b2341cfe4bdd72921:000001"]}
-{"query": "How should a retrieval-augmented assistant handle citations?", "relevant_chunk_ids": ["8adc57872c9b0b9b2341cfe4bdd72921:000002"]}
+{"query": "What quality-control checks are useful for EEG?", "relevant_sections": ["eeg_methods.md#EEG Method Notes (synthetic demonstration data) > Quality control"]}
+{"query": "How should a retrieval-augmented assistant handle citations?", "relevant_sections": ["eeg_methods.md#EEG Method Notes (synthetic demonstration data) > Retrieval-augmented scientific reports"]}

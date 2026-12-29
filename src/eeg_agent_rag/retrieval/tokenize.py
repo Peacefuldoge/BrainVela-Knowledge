@@ -38,3 +38,15 @@ def tokenize_text(text: str) -> list[str]:
 
 def contains_cjk(text: str) -> bool:
     return any("\u4e00" <= ch <= "\u9fff" for ch in text)
+
+
+def keyword_query_terms(text: str) -> list[str]:
+    """Do not retrieve Chinese documents on a shared character or question word alone."""
+    terms = tokenize_text(text)
+    if not any(len(t) > 1 and contains_cjk(t) for t in terms):
+        return terms
+    question_words = {"怎么", "如何", "什么", "哪些", "为何", "哪里", "是否", "能否", "可以"}
+    return [
+        t for t in terms
+        if not contains_cjk(t) or (len(t) > 1 and t not in question_words)
+    ]

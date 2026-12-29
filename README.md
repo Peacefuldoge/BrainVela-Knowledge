@@ -7,6 +7,17 @@
 > but this release has **not** been live-verified against Docker Milvus or a GPU model server
 > in its packaging environment. It is not a clinical diagnosis system.
 
+## 本地工作台快速入口
+
+在同一 Python 环境安装配套的 Core、UI（含 web）和 RAG 后，运行
+`eeg-agent-web --local-rag` 即可使用临时知识库。打开工作台的“知识库”，
+点击“检查连接”，再搜索“配对质控不可比较是什么意思”。这条命令由 UI 提供。
+
+默认语料有 5 份工作台指南和 4 份方法论文中文摘要，共 9 份文档、52 个章节。
+展开“定位原始片段”可查看 `document_id` 与 `chunk_id`。论文摘要另附年份和 DOI。
+临时索引随本次工作台启动创建，正常退出时清理，检索无需 Docker、模型下载或 LLM。
+如需保留索引、加入其他资料或独立评测，见[手工建库与工作台联调](docs/workbench-corpus.zh-CN.md)。
+
 ## 1. What is implemented?
 
 - Local PDF / Markdown / UTF-8 TXT ingest; page-aware chunks and source metadata.
@@ -54,7 +65,8 @@ uv run uvicorn eeg_agent_rag.api.app:app --host 127.0.0.1 --port 8010
 - API docs: `http://127.0.0.1:8010/docs`
 - Milvus console: `http://127.0.0.1:9091/webui/`
 - Real LLM answers require an independent running vLLM server (see section 4).
-- The **first model download is network-dependent**; any live indexing/query requires Milvus.
+- This profile requires Milvus and a network connection for the first model download.
+  The [offline workbench profile](docs/workbench-corpus.zh-CN.md) uses local SQLite.
 - Because API keys are blank by default, bind the API to localhost and do not expose it
   to an untrusted network. For shared use, set `RAG_API_KEY` and configure TLS/proxy.
 
@@ -188,9 +200,16 @@ PMC Open Access works with verified per-article license and provenance.
 
 ## 7. Retrieval evaluation and ablations
 
-Generate/check your own annotated `query -> relevant_chunk_ids` set. Sample file
+Run the [52 workbench questions](data/sample/workbench_eval.jsonl) and
+[8 alternative phrasings](data/sample/workbench_paraphrase_eval.jsonl) separately.
+Both use `relevant_sections` labels in the form `title#section`. Each run saves the
+retrieved chunk IDs for audit. Use a fresh database for each corpus snapshot.
+See [test results](TESTING.md) for the before-and-after checks.
+
+Use either `relevant_sections` or `relevant_chunk_ids` per query. Sample file
 `data/sample/eeg_eval.jsonl` is **synthetic and very small**, suitable for a pipeline
-smoke test only, not for model-quality claims. It assumes the sample file has been indexed.
+smoke test only. Its section labels assume `eeg-rag ingest data/sample/eeg_methods.md`
+was used with the default document title.
 
 ```bash
 uv run python scripts/evaluate_retrieval.py --dataset data/sample/eeg_eval.jsonl \
@@ -238,6 +257,11 @@ file deletion, filter behavior, citation IDs, SSE, API key and ranking metrics.
 `EEG-Agent-RAG` acts as the standalone literature/protocol retrieval backend for
 `EEG-Agent-Core` (`lookup_eeg_evidence` tool) and `EEG-Agent-UI` (`/rag` command,
 workbench RAG search, and citation rendering).
+
+For a temporary local index, run `eeg-agent-web --local-rag` with matching UI,
+Core and RAG packages installed. The launcher sets the address and key for this
+invocation. For an existing service or a persistent index, use the following
+environment variables and launch the UI without `--local-rag`.
 
 ### Shared environment variables
 

@@ -7,13 +7,13 @@ from __future__ import annotations
 
 import json
 import math
-import sqlite3
 from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from eeg_agent_rag.retrieval.tokenize import tokenize_text
+from eeg_agent_rag.retrieval.tokenize import keyword_query_terms, tokenize_text
 from eeg_agent_rag.schemas.models import RetrievalHit
+from eeg_agent_rag.storage.sqlite import transaction
 
 
 def _cosine(a: list[float], b: list[float]) -> float:
@@ -28,17 +28,18 @@ def _cosine(a: list[float], b: list[float]) -> float:
 
 
 class LocalSQLiteVectorStore:
-    def __init__(self, path: Path | str, collection: str, dimension: int):
+    def __init__(
+        self, path: Path | str, collection: str, dimension: int, *, hashing: bool = False,
+    ):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.collection = collection
         self.dimension = dimension
+        self.hashing = hashing
         self.ensure_collection()
 
-    def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self.path, timeout=30)
-        conn.row_factory = sqlite3.Row
-        return conn
+    def _connect(self):
+        return transaction(self.path)
 
     def ensure_collection(self) -> None:
         with self._connect() as con:
@@ -172,7 +173,9 @@ class LocalSQLiteVectorStore:
             return []
 
         doc_tokens = [json.loads(row["tokens_json"]) for row in rows]
-        bm25 = self._bm25_scores(tokenize_text(query), doc_tokens)
+        keyword_only = mode == "sparse" or self.hashing
+        terms = keyword_query_terms(query) if keyword_only else tokenize_text(query)
+        bm25 = self._bm25_scores(terms, doc_tokens)
         dense_scores = (
             [_cosine(vector, json.loads(row["dense_json"])) for row in rows]
             if vector is not None and mode in ("dense", "hybrid")
@@ -198,6 +201,10 @@ class LocalSQLiteVectorStore:
             ranked = sorted(range(len(rows)), key=lambda i: (rrf[i], bm25[i], dense_scores[i]), reverse=True)
             final_scores = rrf
 
+        # Hash collisions alone do not establish a match. Real semantic embeddings
+        # may still retrieve evidence with no terms in common with the query.
+        if keyword_only:
+            ranked = [i for i in ranked if bm25[i] > 0]
         hits: list[RetrievalHit] = []
         for idx in ranked[:limit]:
             row = rows[idx]

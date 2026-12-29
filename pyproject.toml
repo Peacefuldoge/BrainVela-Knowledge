@@ -32,6 +32,17 @@ eeg-rag = "eeg_agent_rag.cli:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/eeg_agent_rag"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"data/corpus/workbench/analysis.md" = "eeg_agent_rag/guides/analysis.md"
+"data/corpus/workbench/datasets.md" = "eeg_agent_rag/guides/datasets.md"
+"data/corpus/workbench/preprocessing.md" = "eeg_agent_rag/guides/preprocessing.md"
+"data/corpus/workbench/quality.md" = "eeg_agent_rag/guides/quality.md"
+"data/corpus/workbench/visualization.md" = "eeg_agent_rag/guides/visualization.md"
+"data/corpus/workbench/nolte_2004.md" = "eeg_agent_rag/guides/nolte_2004.md"
+"data/corpus/workbench/vinck_2011.md" = "eeg_agent_rag/guides/vinck_2011.md"
+"data/corpus/workbench/pernet_2019.md" = "eeg_agent_rag/guides/pernet_2019.md"
+"data/corpus/workbench/pernet_2020.md" = "eeg_agent_rag/guides/pernet_2020.md"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

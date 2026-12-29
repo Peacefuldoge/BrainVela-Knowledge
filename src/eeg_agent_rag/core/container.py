@@ -37,7 +37,8 @@ def build_services(config: Settings) -> Services:
     )
     if config.vector_backend == "local":
         vectors = LocalSQLiteVectorStore(
-            config.sqlite_path, config.milvus_collection, embedder.dimension
+            config.sqlite_path, config.milvus_collection, embedder.dimension,
+            hashing=config.embedding_provider == "hashing",
         )
     else:
         vectors = MilvusVectorStore(

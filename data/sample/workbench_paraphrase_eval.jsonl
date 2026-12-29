@@ -1,0 +1,8 @@
+{"query":"知识库里只有 S1，换次查询还能用这个编号查原文吗？","relevant_sections":["analysis#如何回查检索证据"]}
+{"query":"FIF 记录被拆成了几卷，为什么批次检查不让通过？","relevant_sections":["datasets#分片 FIF 和外部配套文件"]}
+{"query":"电脑突然重启，之前没跑完的目录任务怎么接着处理？","relevant_sections":["datasets#进程中断后恢复任务"]}
+{"query":"二维数组把采样点放在第一轴，没给电极名字时能识别方向吗？","relevant_sections":["preprocessing#自动通道编号与转置的二维信号"]}
+{"query":"确认之前改了 ICA 设置，还能沿用刚才的审批吗？","relevant_sections":["preprocessing#审批修改、拒绝和过期"]}
+{"query":"之前保存的质控结果里前后对照表变了，还能信任历史记录吗？","relevant_sections":["quality#核验配对报告与历史读数"]}
+{"query":"高采样率记录的功率谱在屏幕上为何只剩一部分频点？","relevant_sections":["visualization#高采样率频谱的显示频点"]}
+{"query":"把两张图固定在一起看，会保证它们的坐标尺度相同吗？","relevant_sections":["visualization#固定视图与并排查看"]}

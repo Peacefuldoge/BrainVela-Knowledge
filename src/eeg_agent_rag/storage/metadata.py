@@ -1,10 +1,12 @@
 """SQLite document state store. This MVP is single-tenant and single-process oriented."""
 from __future__ import annotations
 
-import sqlite3
 from pathlib import Path
 
 from eeg_agent_rag.schemas.models import DocumentInfo
+
+
+from eeg_agent_rag.storage.sqlite import transaction
 
 
 class DocumentRegistry:
@@ -28,9 +30,7 @@ class DocumentRegistry:
             """)
 
     def _connect(self):
-        conn = sqlite3.connect(self.path, timeout=30)
-        conn.row_factory = sqlite3.Row
-        return conn
+        return transaction(self.path)
 
     def get(self, document_id: str) -> DocumentInfo | None:
         with self._connect() as con:
