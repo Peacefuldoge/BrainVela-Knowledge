@@ -50,7 +50,7 @@ Prerequisites: Docker Desktop with WSL integration, [uv](https://docs.astral.sh/
 Python 3.11–3.13. Milvus Standalone runs in Docker; API/Embedding runs natively in WSL.
 
 ```bash
-git clone --branch v0.5.0 https://github.com/Peacefuldoge/BrainVela-Knowledge.git
+git clone https://github.com/Peacefuldoge/BrainVela-Knowledge.git
 cd BrainVela-Knowledge
 cp .env.example .env
 
