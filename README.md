@@ -1,16 +1,25 @@
-# EEG-Agent-RAG
+# BrainVela Knowledge
 
-**独立、可供 EEG Agent 复用的 Milvus 混合检索 RAG 服务**  
+BrainVela v0.5.0 的独立知识库。配套 [BrainVela Core](https://github.com/Peacefuldoge/BrainVela-Core/tree/v0.5.0) 和 [BrainVela Studio](https://github.com/Peacefuldoge/BrainVela-Studio/tree/v0.5.0)。若仅使用工作台内置知识库，在 Core 仓库中执行 `python -m brainvela` 即可。
+
+### 从 EEG-Agent-RAG 迁移
+
+- 新包 `brainvela-knowledge` 提供 `brainvela-knowledge` 和 `brainvela-rag` 命令。安装后可用 `python -m brainvela_knowledge --help` 检查。旧的 `eeg-rag` 命令、`python -m eeg_agent_rag` 和 `eeg_agent_rag.*` 导入仍可用。
+- 请在新环境安装 v0.5.0，避免同时安装两个分发包覆盖同名兼容入口。继续使用原有 SQLite 文件、Milvus 集合和 HTTP 路由，无须因更名重建索引。
+- 服务端优先级为显式构造参数、系统环境变量、`.env`、默认值。在同一来源中 `BRAINVELA_RAG_*` 优先，旧 `RAG_*` 保持兼容。客户端也可继续读取 `EEG_RAG_BASE_URL` 与 `EEG_RAG_API_KEY`。
+
+**独立、可供 BrainVela Agent 复用的 Milvus 混合检索 RAG 服务**
+
 `FastAPI + Milvus 2.6 + BGE-M3 + BM25 + RRF + (optional) CrossEncoder + Qwen3/vLLM`
 
-> Status: engineering-oriented starter release v0.4.2. It includes offline automated tests,
+> Status: engineering-oriented starter release v0.5.0. It includes offline automated tests,
 > but this release has **not** been live-verified against Docker Milvus or a GPU model server
 > in its packaging environment. It is not a clinical diagnosis system.
 
 ## 本地工作台快速入口
 
 在同一 Python 环境安装配套的 Core、UI（含 web）和 RAG 后，运行
-`eeg-agent-web --local-rag` 即可使用临时知识库。打开工作台的“知识库”，
+`brainvela-studio --local-rag` 即可使用临时知识库。打开工作台的“知识库”，
 点击“检查连接”，再搜索“配对质控不可比较是什么意思”。这条命令由 UI 提供。
 
 默认语料有 5 份工作台指南和 4 份方法论文中文摘要，共 9 份文档、59 个章节。
@@ -27,7 +36,7 @@
 - Dense-only, BM25-only, Hybrid (RRF) retrieval; optional BGE CrossEncoder reranking.
 - Controlled metadata filters (`year_from`, `year_to`, `source`) rather than raw filters.
 - OpenAI-compatible Qwen3/vLLM answer generation, citation IDs `[S1]` and SSE token streaming.
-- REST API / Swagger, API key option, standalone CLI and EEG-Agent-Core tool adapter.
+- REST API / Swagger, API key option, standalone CLI and BrainVela-Core tool adapter.
 - Offline mock-backed tests; retrieval metrics (Recall@K, MRR@K, nDCG@K, p50/p95 latency).
 - Optional PubMed abstract import (search terms, PMID, DOI, year; **no full-text scraping**).
 
@@ -41,8 +50,8 @@ Prerequisites: Docker Desktop with WSL integration, [uv](https://docs.astral.sh/
 Python 3.11–3.13. Milvus Standalone runs in Docker; API/Embedding runs natively in WSL.
 
 ```bash
-# Extract project, enter the directory
-cd EEG-Agent-RAG
+git clone --branch v0.5.0 https://github.com/Peacefuldoge/BrainVela-Knowledge.git
+cd BrainVela-Knowledge
 cp .env.example .env
 
 # Download the official, pinned Milvus 2.6 Standalone Compose file and start it.
@@ -55,12 +64,12 @@ docker compose -f infra/milvus-standalone.yml ps
 uv sync --extra models --extra dev
 
 # Ensure Milvus collection exists; first indexing downloads BAAI/bge-m3 (~GBs).
-uv run eeg-rag init
-uv run eeg-rag ingest data/sample/eeg_methods.md --source demo --license synthetic
-uv run eeg-rag query "How do we check EEG bad channels?" --mode hybrid
+uv run brainvela-knowledge init
+uv run brainvela-knowledge ingest data/sample/eeg_methods.md --source demo --license synthetic
+uv run brainvela-knowledge query "How do we check EEG bad channels?" --mode hybrid
 
 # HTTP API and Swagger (a second terminal)
-uv run uvicorn eeg_agent_rag.api.app:app --host 127.0.0.1 --port 8010
+uv run uvicorn brainvela_knowledge.api.app:app --host 127.0.0.1 --port 8010
 ```
 
 - API docs: `http://127.0.0.1:8010/docs`
@@ -69,7 +78,7 @@ uv run uvicorn eeg_agent_rag.api.app:app --host 127.0.0.1 --port 8010
 - This profile requires Milvus and a network connection for the first model download.
   The [offline workbench profile](docs/workbench-corpus.zh-CN.md) uses local SQLite.
 - Because API keys are blank by default, bind the API to localhost and do not expose it
-  to an untrusted network. For shared use, set `RAG_API_KEY` and configure TLS/proxy.
+  to an untrusted network. For shared use, set `BRAINVELA_RAG_API_KEY` and configure TLS/proxy.
 
 Test retrieval via HTTP:
 
@@ -88,7 +97,7 @@ curl -X POST http://127.0.0.1:8010/v1/documents \
   -F 'doi=10.xxxx/example' -F 'license=check-source'
 ```
 
-If `RAG_API_KEY` is set, add `-H 'X-API-Key: your-secret'` to each request.
+If `BRAINVELA_RAG_API_KEY` is set, add `-H 'X-API-Key: your-secret'` to each request.
 **HTTP indexing waits until all chunks are committed** (no background queue in v0.1).
 
 ## 3. Test without BGE weights (quick interface smoke test)
@@ -97,10 +106,10 @@ Use a **new collection name** so a 64-dimensional demo vector collection never c
 with your BGE-M3 1024-dimensional collection:
 
 ```dotenv
-RAG_EMBEDDING_PROVIDER=hashing
-RAG_EMBEDDING_DIMENSION=64
-RAG_MILVUS_COLLECTION=eeg_rag_hash_demo_v1
-RAG_RERANK_PROVIDER=none
+BRAINVELA_RAG_EMBEDDING_PROVIDER=hashing
+BRAINVELA_RAG_EMBEDDING_DIMENSION=64
+BRAINVELA_RAG_MILVUS_COLLECTION=eeg_rag_hash_demo_v1
+BRAINVELA_RAG_RERANK_PROVIDER=none
 ```
 
 Now `uv sync --extra dev` is sufficient (no `--extra models`). Run `init`, `ingest`
@@ -125,9 +134,9 @@ vllm serve /home/zzz/models/Qwen3-8B \
 Change `.env` in the RAG repo to:
 
 ```dotenv
-RAG_LLM_BASE_URL=http://127.0.0.1:8000/v1
-RAG_LLM_API_KEY=EMPTY
-RAG_LLM_MODEL=qwen3-8b
+BRAINVELA_RAG_LLM_BASE_URL=http://127.0.0.1:8000/v1
+BRAINVELA_RAG_LLM_API_KEY=EMPTY
+BRAINVELA_RAG_LLM_MODEL=qwen3-8b
 ```
 
 Example:
@@ -145,13 +154,13 @@ curl -N -X POST http://127.0.0.1:8010/v1/answer/stream \
 
 For 32 GB GPU use, consider leaving vLLM in its own env/process while running
 BGE/CrossEncoder on CPU or an isolated GPU budget. If GPU memory is tight, set
-`RAG_EMBEDDING_DEVICE=cpu`; this may increase latency substantially.
+`BRAINVELA_RAG_EMBEDDING_DEVICE=cpu`; this may increase latency substantially.
 
 To enable actual reranking:
 
 ```dotenv
-RAG_RERANK_PROVIDER=cross-encoder
-RAG_RERANK_MODEL=BAAI/bge-reranker-v2-m3
+BRAINVELA_RAG_RERANK_PROVIDER=cross-encoder
+BRAINVELA_RAG_RERANK_MODEL=BAAI/bge-reranker-v2-m3
 ```
 
 This requires `uv sync --extra models` and downloads the additional model.
@@ -159,7 +168,7 @@ This requires `uv sync --extra models` and downloads the additional model.
 ## 5. Main directory layout
 
 ```text
-src/eeg_agent_rag/
+src/brainvela_knowledge/
   api/app.py                 FastAPI, upload, retrieve, answer, streaming SSE
   core/config.py             Settings and environment validation
   core/container.py          dependency construction/injection
@@ -183,7 +192,7 @@ tests/                      fully offline unit / mocked-API tests
 ```
 
 The repository deliberately does **not** import LangGraph: call `/v1/retrieve` as
-an Agent Tool from EEG-Agent-Core. The RAG service is also independently usable.
+an Agent Tool from BrainVela-Core. The RAG service is also independently usable.
 
 ## 6. PubMed import (abstracts only)
 
@@ -209,7 +218,7 @@ See [test results](TESTING.md) for the before-and-after checks.
 
 Use either `relevant_sections` or `relevant_chunk_ids` per query. Sample file
 `data/sample/eeg_eval.jsonl` is **synthetic and very small**, suitable for a pipeline
-smoke test only. Its section labels assume `eeg-rag ingest data/sample/eeg_methods.md`
+smoke test only. Its section labels assume `brainvela-knowledge ingest data/sample/eeg_methods.md`
 was used with the default document title.
 
 ```bash
@@ -251,42 +260,42 @@ file deletion, filter behavior, citation IDs, SSE, API key and ranking metrics.
   add a vetted OCR stage for this corpus type.
 - Chinese BM25 behavior: the `standard` analyzer is not optimized for Chinese.
   Benchmark an appropriate Chinese tokenizer/analyzer before using bilingual corpora.
-- `502 LLM/RAG backend error`: verify `RAG_LLM_BASE_URL` and served model ID in vLLM.
+- `502 LLM/RAG backend error`: verify `BRAINVELA_RAG_LLM_BASE_URL` and served model ID in vLLM.
 
-## 10. Integration with EEG-Agent-Core & EEG-Agent-UI
+## 10. Integration with BrainVela-Core & BrainVela-Studio
 
-`EEG-Agent-RAG` acts as the standalone literature/protocol retrieval backend for
-`EEG-Agent-Core` (`lookup_eeg_evidence` tool) and `EEG-Agent-UI` (`/rag` command,
+`BrainVela-Knowledge` acts as the standalone literature/protocol retrieval backend for
+`BrainVela-Core` (`lookup_eeg_evidence` tool) and `BrainVela-Studio` (`/rag` command,
 workbench RAG search, and citation rendering).
 
-For a temporary local index, run `eeg-agent-web --local-rag` with matching UI,
+For a temporary local index, run `brainvela-studio --local-rag` with matching UI,
 Core and RAG packages installed. The launcher sets the address and key for this
 invocation. For an existing service or a persistent index, use the following
 environment variables and launch the UI without `--local-rag`.
 
 ### Shared environment variables
 
-Set these in `EEG-Agent-Core` and `EEG-Agent-UI` so they point to this service:
+Set these in `BrainVela-Core` and `BrainVela-Studio` so they point to this service:
 
 ```dotenv
-EEG_RAG_BASE_URL=http://127.0.0.1:8010
-EEG_RAG_API_KEY=your-shared-secret   # must match RAG_API_KEY in EEG-Agent-RAG (optional if unset)
+BRAINVELA_RAG_BASE_URL=http://127.0.0.1:8010
+BRAINVELA_RAG_API_KEY=your-shared-secret   # must match BRAINVELA_RAG_API_KEY in BrainVela-Knowledge (optional if unset)
 ```
 
-(`RAG_BASE_URL` and `RAG_API_KEY` are also accepted as fallbacks.)
+Legacy clients can continue using `EEG_RAG_BASE_URL` / `EEG_RAG_API_KEY` or `RAG_BASE_URL` / `RAG_API_KEY`.
 
 ### Three-service startup flow
 
-1. **Start EEG-Agent-RAG** (default `http://127.0.0.1:8010`):
+1. **Start BrainVela-Knowledge** (default `http://127.0.0.1:8010`):
    ```bash
    bash infra/start-milvus.sh
-   uv run eeg-rag init
-   uv run eeg-rag ingest data/sample/eeg_methods.md --source demo --license synthetic
-   uv run uvicorn eeg_agent_rag.api.app:app --host 127.0.0.1 --port 8010
+   uv run brainvela-knowledge init
+   uv run brainvela-knowledge ingest data/sample/eeg_methods.md --source demo --license synthetic
+   uv run uvicorn brainvela_knowledge.api.app:app --host 127.0.0.1 --port 8010
    ```
 2. **Verify health**: `GET http://127.0.0.1:8010/health` returns `{"status":"ok","milvus":"connected",...}`.
-3. **Connect EEG-Agent-Core / EEG-Agent-UI**: export `EEG_RAG_BASE_URL=http://127.0.0.1:8010`
-   (and `EEG_RAG_API_KEY` if `RAG_API_KEY` is configured), then start `EEG-Agent-UI`
+3. **Connect BrainVela-Core / BrainVela-Studio**: export `BRAINVELA_RAG_BASE_URL=http://127.0.0.1:8010`
+   (also export `BRAINVELA_RAG_API_KEY` if required by the server), then run `brainvela-studio`
    or create `EEGSession(data_root=..., output_root=..., rag_base_url=...)`. See
    `examples/agent_tool_adapter.py` for direct Python usage and tool registration.
 

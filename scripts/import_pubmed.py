@@ -12,8 +12,8 @@ import xml.etree.ElementTree as ET
 
 import httpx
 
-from eeg_agent_rag.core.config import Settings
-from eeg_agent_rag.core.container import build_services
+from brainvela_knowledge.core.config import Settings
+from brainvela_knowledge.core.container import build_services
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 
@@ -39,7 +39,7 @@ def main():
         parser.error("Provide a valid --email for NCBI E-utilities")
     if not 1 <= args.limit <= 100:
         parser.error("--limit must be in 1..100")
-    common = {"tool": "eeg-agent-rag", "email": args.email}
+    common = {"tool": "brainvela-knowledge", "email": args.email}
     if args.api_key:
         common["api_key"] = args.api_key
     with httpx.Client(timeout=45) as client:

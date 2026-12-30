@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from eeg_agent_rag.api.app import create_app
-from eeg_agent_rag.core.config import Settings
+from brainvela_knowledge.api.app import create_app
+from brainvela_knowledge.core.config import Settings
 
 
 def test_health_and_upload_retrieve_answer_stream(components):

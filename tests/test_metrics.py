@@ -1,4 +1,4 @@
-from eeg_agent_rag.evaluation.metrics import ndcg_at_k, recall_at_k, reciprocal_rank_at_k
+from brainvela_knowledge.evaluation.metrics import ndcg_at_k, recall_at_k, reciprocal_rank_at_k
 
 
 def test_metrics():

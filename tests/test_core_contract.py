@@ -1,4 +1,4 @@
-"""Contract tests verifying EEG-Agent-RAG endpoints against EEG-Agent-Core's RAGClient."""
+"""Contract tests verifying BrainVela Knowledge endpoints against BrainVela-Core's RAGClient."""
 from __future__ import annotations
 
 import importlib.util
@@ -6,8 +6,8 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from eeg_agent_rag.api.app import create_app
-from eeg_agent_rag.core.config import Settings
+from brainvela_knowledge.api.app import create_app
+from brainvela_knowledge.core.config import Settings
 
 CORE_EXPECTED_HIT_FIELDS = {
     "chunk_id",
@@ -192,6 +192,8 @@ def test_agent_tool_adapter_env_resolution(monkeypatch):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
 
+    monkeypatch.delenv("BRAINVELA_RAG_BASE_URL", raising=False)
+    monkeypatch.delenv("BRAINVELA_RAG_API_KEY", raising=False)
     monkeypatch.delenv("EEG_RAG_BASE_URL", raising=False)
     monkeypatch.delenv("RAG_BASE_URL", raising=False)
     monkeypatch.delenv("EEG_RAG_API_KEY", raising=False)
@@ -212,6 +214,12 @@ def test_agent_tool_adapter_env_resolution(monkeypatch):
     preferred_client = module.RAGToolClient()
     assert preferred_client.base_url == "http://127.0.0.1:8012"
     assert preferred_client.api_key == "stack-key"
+
+    monkeypatch.setenv("BRAINVELA_RAG_BASE_URL", "http://127.0.0.1:8013/")
+    monkeypatch.setenv("BRAINVELA_RAG_API_KEY", "new-key")
+    current_client = module.RAGToolClient()
+    assert current_client.base_url == "http://127.0.0.1:8013"
+    assert current_client.api_key == "new-key"
 
     explicit_client = module.RAGToolClient(base_url="http://127.0.0.1:9000/", api_key="")
     assert explicit_client.base_url == "http://127.0.0.1:9000"

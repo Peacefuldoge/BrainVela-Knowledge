@@ -1,9 +1,13 @@
 # Verification history
 
+## BrainVela Knowledge v0.5.0
+
+Run `python -m pytest -q` and `ruff check src tests` after installing `.[dev]`. The migration tests exercise both import paths, legacy and current module launchers, environment precedence, API branding and guide availability. To check an installed wheel outside the source tree, run `brainvela-knowledge --help`, `brainvela-rag --help` and `eeg-rag --help`.
+
 ## Offline workbench (2026-12-29)
 
 The [workbench guide](docs/workbench-corpus.zh-CN.md) describes both
-`eeg-agent-web --local-rag` and the separate index build, evaluation and HTTP
+`brainvela-studio --local-rag` and the separate index build, evaluation and HTTP
 commands. The index contains nine Markdown documents, with 48 sections from five
 project guides and four summaries of published methods. These runs used SQLite,
 1024-dimensional hashing, the built-in Chinese tokenizer, 1000-character chunks,

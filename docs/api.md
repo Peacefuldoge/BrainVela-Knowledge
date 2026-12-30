@@ -13,7 +13,7 @@ API docs: `http://127.0.0.1:8010/docs` or `/openapi.json`.
 | POST | `/v1/answer` | retrieved evidence + vLLM answer |
 | POST | `/v1/answer/stream` | SSE events `sources`, `token`, `done`, `error` |
 
-When `RAG_API_KEY` is nonempty, add `X-API-Key` to all `/v1` endpoints.
+When `BRAINVELA_RAG_API_KEY` is nonempty, add `X-API-Key` to all `/v1` endpoints.
 
 Milvus retains its existing three-field health response. Local SQLite returns
 `{"status":"ok","backend":"local","milvus":"disabled","collection":"eeg_rag_v1"}`

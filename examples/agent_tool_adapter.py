@@ -1,4 +1,4 @@
-"""Standalone HTTP adapter and EEG-Agent-Core registration example for EEG-Agent-RAG."""
+"""Standalone HTTP adapter and BrainVela-Core registration example for BrainVela-Knowledge."""
 from __future__ import annotations
 
 import os
@@ -8,7 +8,7 @@ import httpx
 
 
 class RAGToolClient:
-    """Thin HTTP client for EEG-Agent-RAG endpoints used by EEG-Agent-Core."""
+    """Thin HTTP client for BrainVela-Knowledge endpoints used by BrainVela-Core."""
 
     def __init__(
         self,
@@ -18,6 +18,7 @@ class RAGToolClient:
     ) -> None:
         resolved_url = (
             base_url
+            or os.getenv("BRAINVELA_RAG_BASE_URL")
             or os.getenv("EEG_RAG_BASE_URL")
             or os.getenv("RAG_BASE_URL")
             or "http://127.0.0.1:8010"
@@ -26,7 +27,9 @@ class RAGToolClient:
         if api_key is not None:
             self.api_key = api_key
         else:
-            self.api_key = os.getenv("EEG_RAG_API_KEY") or os.getenv("RAG_API_KEY") or ""
+            self.api_key = os.getenv(
+                "BRAINVELA_RAG_API_KEY", os.getenv("EEG_RAG_API_KEY") or os.getenv("RAG_API_KEY") or ""
+            )
         self.timeout = timeout
 
     def _headers(self) -> dict[str, str]:
@@ -86,7 +89,7 @@ def lookup_eeg_evidence(
     source: str | None = None,
     rerank: bool | None = None,
 ) -> dict[str, Any]:
-    """Standalone helper mirroring the EEG-Agent-Core `lookup_eeg_evidence` tool."""
+    """Standalone helper mirroring the BrainVela-Core `lookup_eeg_evidence` tool."""
     return RAGToolClient().retrieve(
         query=question,
         top_k=top_k,
@@ -99,18 +102,18 @@ def lookup_eeg_evidence(
 
 
 def example_core_registration() -> None:
-    """Example: wire EEG-Agent-RAG into EEG-Agent-Core.
+    """Example: wire BrainVela-Knowledge into BrainVela-Core.
 
-    Requires `eeg_agent` (from EEG-Agent-Core) to be installed in the same Python env.
+    Requires `brainvela` (from BrainVela-Core) to be installed in the same Python env.
     """
-    from eeg_agent import EEGSession, register_rag_tool
+    from brainvela import EEGSession, register_rag_tool
 
-    base_url = os.getenv("EEG_RAG_BASE_URL", "http://127.0.0.1:8010")
-    api_key = os.getenv("EEG_RAG_API_KEY", "")
-    data_root = os.getenv("EEG_DATA_ROOT", "./data")
-    output_root = os.getenv("EEG_OUTPUT_ROOT", "./outputs")
+    client = RAGToolClient()
+    base_url, api_key = client.base_url, client.api_key
+    data_root = os.getenv("BRAINVELA_DATA_ROOT", os.getenv("EEG_DATA_ROOT", "./data"))
+    output_root = os.getenv("BRAINVELA_OUTPUT_ROOT", os.getenv("EEG_OUTPUT_ROOT", "./outputs"))
 
-    # Option 1: pass rag_base_url directly to EEGSession (or set EEG_RAG_BASE_URL env var).
+    # Option 1: pass rag_base_url directly to EEGSession (or set BRAINVELA_RAG_BASE_URL env var).
     session = EEGSession(
         data_root=data_root,
         output_root=output_root,

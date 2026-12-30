@@ -3,13 +3,13 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "eeg-agent-rag"
-version = "0.4.2"
-description = "Standalone Milvus hybrid-RAG service with evidence citations and EEG Agent integration"
+name = "brainvela-knowledge"
+version = "0.5.0"
+description = "Standalone Milvus hybrid-RAG service with evidence citations and BrainVela integration"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 license = {text = "MIT"}
-authors = [{name = "EEG-Agent-RAG contributors"}]
+authors = [{name = "BrainVela Knowledge contributors"}]
 dependencies = [
   "fastapi>=0.115,<1.0",
   "uvicorn[standard]>=0.30,<1.0",
@@ -27,21 +27,23 @@ models = ["sentence-transformers>=3.2,<6.0"]
 dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.6", "httpx>=0.27"]
 
 [project.scripts]
-eeg-rag = "eeg_agent_rag.cli:main"
+brainvela-knowledge = "brainvela_knowledge.cli:main"
+brainvela-rag = "brainvela_knowledge.cli:main"
+eeg-rag = "brainvela_knowledge.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/eeg_agent_rag"]
+packages = ["src/brainvela_knowledge", "src/eeg_agent_rag"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"data/corpus/workbench/analysis.md" = "eeg_agent_rag/guides/analysis.md"
-"data/corpus/workbench/datasets.md" = "eeg_agent_rag/guides/datasets.md"
-"data/corpus/workbench/preprocessing.md" = "eeg_agent_rag/guides/preprocessing.md"
-"data/corpus/workbench/quality.md" = "eeg_agent_rag/guides/quality.md"
-"data/corpus/workbench/visualization.md" = "eeg_agent_rag/guides/visualization.md"
-"data/corpus/workbench/nolte_2004.md" = "eeg_agent_rag/guides/nolte_2004.md"
-"data/corpus/workbench/vinck_2011.md" = "eeg_agent_rag/guides/vinck_2011.md"
-"data/corpus/workbench/pernet_2019.md" = "eeg_agent_rag/guides/pernet_2019.md"
-"data/corpus/workbench/pernet_2020.md" = "eeg_agent_rag/guides/pernet_2020.md"
+"data/corpus/workbench/analysis.md" = "brainvela_knowledge/guides/analysis.md"
+"data/corpus/workbench/datasets.md" = "brainvela_knowledge/guides/datasets.md"
+"data/corpus/workbench/preprocessing.md" = "brainvela_knowledge/guides/preprocessing.md"
+"data/corpus/workbench/quality.md" = "brainvela_knowledge/guides/quality.md"
+"data/corpus/workbench/visualization.md" = "brainvela_knowledge/guides/visualization.md"
+"data/corpus/workbench/nolte_2004.md" = "brainvela_knowledge/guides/nolte_2004.md"
+"data/corpus/workbench/vinck_2011.md" = "brainvela_knowledge/guides/vinck_2011.md"
+"data/corpus/workbench/pernet_2019.md" = "brainvela_knowledge/guides/pernet_2019.md"
+"data/corpus/workbench/pernet_2020.md" = "brainvela_knowledge/guides/pernet_2020.md"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

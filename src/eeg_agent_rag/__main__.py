@@ -1,4 +1,4 @@
-from eeg_agent_rag.cli import main
+from brainvela_knowledge.cli import main
 
 if __name__ == "__main__":
     main()

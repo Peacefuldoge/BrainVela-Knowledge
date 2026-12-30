@@ -1,5 +1,5 @@
-from eeg_agent_rag.ingestion.chunker import chunk_pages
-from eeg_agent_rag.ingestion.loaders import Page, parse_document
+from brainvela_knowledge.ingestion.chunker import chunk_pages
+from brainvela_knowledge.ingestion.loaders import Page, parse_document
 
 
 def test_chunk_content_retains_page():

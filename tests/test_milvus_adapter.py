@@ -2,7 +2,7 @@
 import sys
 import types
 
-from eeg_agent_rag.storage.milvus import MilvusVectorStore
+from brainvela_knowledge.storage.milvus import MilvusVectorStore
 
 
 class SearchRequest:

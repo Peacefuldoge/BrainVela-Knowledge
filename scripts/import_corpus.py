@@ -17,10 +17,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from eeg_agent_rag.core.config import Settings
-from eeg_agent_rag.core.container import build_services
-from eeg_agent_rag.ingestion.loaders import SUPPORTED_SUFFIXES
-from eeg_agent_rag.ingestion.workbench import GUIDES, PAPERS, workbench_files
+from brainvela_knowledge.core.config import Settings
+from brainvela_knowledge.core.container import build_services
+from brainvela_knowledge.ingestion.loaders import SUPPORTED_SUFFIXES
+from brainvela_knowledge.ingestion.workbench import GUIDES, PAPERS, workbench_files
 
 WORKBENCH = Path(__file__).resolve().parents[1] / "data" / "corpus" / "workbench"
 _SOURCE_HINTS = {
@@ -35,7 +35,7 @@ def infer_metadata(path: Path, corpus_dir: Path, content: bytes) -> dict:
     if path.parent.name == "workbench" and path.name in (*GUIDES, *PAPERS):
         original = WORKBENCH / path.name
         if original.is_file() and original.read_bytes() == content:
-            from eeg_agent_rag.ingestion.workbench import workbench_metadata
+            from brainvela_knowledge.ingestion.workbench import workbench_metadata
             return workbench_metadata(path)
     try:
         rel = path.relative_to(corpus_dir)
@@ -70,14 +70,14 @@ def collect_files(corpus_dir: Path, include_pdf: bool) -> list[Path]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Batch import local EEG corpus into EEG-Agent-RAG")
+    parser = argparse.ArgumentParser(description="Batch import local EEG corpus into BrainVela Knowledge")
     parser.add_argument("--corpus-dir", type=Path, default=WORKBENCH,
                         help="Defaults to the reviewed workbench guides only")
     parser.add_argument("--backend", choices=["milvus", "local"], default="local")
     parser.add_argument("--embedding", choices=["bge", "hashing"], default="hashing")
-    parser.add_argument("--dimension", type=int, help="Override RAG_EMBEDDING_DIMENSION for hashing")
-    parser.add_argument("--sqlite-path", type=Path, help="Override RAG_SQLITE_PATH")
-    parser.add_argument("--collection", help="Override RAG_MILVUS_COLLECTION")
+    parser.add_argument("--dimension", type=int, help="Override BRAINVELA_RAG_EMBEDDING_DIMENSION for hashing")
+    parser.add_argument("--sqlite-path", type=Path, help="Override BRAINVELA_RAG_SQLITE_PATH")
+    parser.add_argument("--collection", help="Override BRAINVELA_RAG_MILVUS_COLLECTION")
     parser.add_argument("--source", default=None, help="Override inferred source label")
     parser.add_argument("--include-pdf", action="store_true", help="Also parse PDFs (requires PyMuPDF)")
     parser.add_argument("--force", action="store_true")

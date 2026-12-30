@@ -4,8 +4,8 @@
 
 ```mermaid
 flowchart LR
- UI[EEG-Agent-UI or other clients] --> API[FastAPI]
- Agent[EEG-Agent-Core] --> API
+ UI[BrainVela-Studio or other clients] --> API[FastAPI]
+ Agent[BrainVela-Core] --> API
  API --> I[IndexingService]
  API --> R[RetrievalService]
  API --> A[AnswerService]
@@ -46,7 +46,7 @@ embedding dimensions, analyzer or metric; rebuild from source documents.
 
 - Single tenant; no account-scoped document ACL. **Do not** put private patient data in
   a shared collection. Redact and isolate sensitive data before deployment.
-- Optional `RAG_API_KEY` allows single-secret API protection. Real deployments should use
+- Optional `BRAINVELA_RAG_API_KEY` allows single-secret API protection. Real deployments should use
   TLS, users/roles, tenant filters, rate limits, CORS restrictions and audit logs.
 - Malicious document instructions are untrusted. Prompt-based isolation is best-effort,
   not a substitute for stronger policy enforcement and no untrusted tools.

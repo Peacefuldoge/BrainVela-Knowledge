@@ -14,10 +14,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from eeg_agent_rag.core.config import Settings
-from eeg_agent_rag.core.container import build_services
-from eeg_agent_rag.evaluation.metrics import ndcg_at_k, recall_at_k, reciprocal_rank_at_k
-from eeg_agent_rag.schemas.models import RetrievalRequest
+from brainvela_knowledge.core.config import Settings
+from brainvela_knowledge.core.container import build_services
+from brainvela_knowledge.evaluation.metrics import ndcg_at_k, recall_at_k, reciprocal_rank_at_k
+from brainvela_knowledge.schemas.models import RetrievalRequest
 
 
 def main():

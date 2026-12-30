@@ -1,13 +1,6 @@
-"""Commit or roll back each transaction, then close its Windows file handle."""
+"""Compatibility alias for the BrainVela Knowledge module."""
+import sys
+from importlib import import_module
 
-import sqlite3
-from collections.abc import Iterator
-from contextlib import closing, contextmanager
-from pathlib import Path
-
-
-@contextmanager
-def transaction(path: Path) -> Iterator[sqlite3.Connection]:
-    with closing(sqlite3.connect(path, timeout=30)) as conn, conn:
-        conn.row_factory = sqlite3.Row
-        yield conn
+_module = import_module("brainvela_knowledge.storage.sqlite")
+sys.modules[__name__] = _module

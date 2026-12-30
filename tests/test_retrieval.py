@@ -1,8 +1,8 @@
 import pytest
 
-from eeg_agent_rag.embeddings.providers import HashingEmbedder
-from eeg_agent_rag.generation.citations import check_citations, source_context
-from eeg_agent_rag.schemas.models import RetrievalHit, RetrievalRequest
+from brainvela_knowledge.embeddings.providers import HashingEmbedder
+from brainvela_knowledge.generation.citations import check_citations, source_context
+from brainvela_knowledge.schemas.models import RetrievalHit, RetrievalRequest
 
 
 def test_hashing_embedder_reproducible_and_normalized():

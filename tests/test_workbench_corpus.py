@@ -11,9 +11,9 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from eeg_agent_rag.api.app import create_app
-from eeg_agent_rag.core.config import Settings
-from eeg_agent_rag.core.container import build_services
+from brainvela_knowledge.api.app import create_app
+from brainvela_knowledge.core.config import Settings
+from brainvela_knowledge.core.container import build_services
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "data" / "corpus" / "workbench"

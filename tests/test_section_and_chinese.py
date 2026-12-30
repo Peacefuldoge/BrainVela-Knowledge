@@ -4,13 +4,13 @@ from __future__ import annotations
 import sys
 import types
 
-from eeg_agent_rag.core.config import Settings
-from eeg_agent_rag.core.container import build_services
-from eeg_agent_rag.ingestion.chunker import chunk_pages
-from eeg_agent_rag.ingestion.loaders import Page
-from eeg_agent_rag.retrieval.tokenize import contains_cjk, tokenize_text
-from eeg_agent_rag.schemas.models import RetrievalRequest
-from eeg_agent_rag.storage.milvus import MilvusVectorStore
+from brainvela_knowledge.core.config import Settings
+from brainvela_knowledge.core.container import build_services
+from brainvela_knowledge.ingestion.chunker import chunk_pages
+from brainvela_knowledge.ingestion.loaders import Page
+from brainvela_knowledge.retrieval.tokenize import contains_cjk, tokenize_text
+from brainvela_knowledge.schemas.models import RetrievalRequest
+from brainvela_knowledge.storage.milvus import MilvusVectorStore
 
 
 def test_markdown_section_breadcrumbs_and_cross_page():
