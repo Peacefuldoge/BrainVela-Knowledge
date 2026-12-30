@@ -1,6 +1,12 @@
+![BrainVela Knowledge — Read the signal. Trace the evidence.](docs/brand/banner.svg)
+
 # BrainVela Knowledge
 
-BrainVela v0.5.0 的独立知识库。配套 [BrainVela Core](https://github.com/Peacefuldoge/BrainVela-Core/tree/v0.5.0) 和 [BrainVela Studio](https://github.com/Peacefuldoge/BrainVela-Studio/tree/v0.5.0)。若仅使用工作台内置知识库，在 Core 仓库中执行 `python -m brainvela` 即可。
+**读懂脑电，追溯证据。** 检索脑电文献与操作指南，沿引用回到原文。
+
+[Core](https://github.com/Peacefuldoge/BrainVela-Core) · [Studio](https://github.com/Peacefuldoge/BrainVela-Studio) · **Knowledge** · [视觉规范与下载](https://github.com/Peacefuldoge/BrainVela-Core/blob/agent_dev/docs/brand/README.md)
+
+BrainVela Knowledge v0.5.0 配套 Core v0.5.1 和 Studio v0.5.2。若仅使用工作台内置知识库，在 Core 仓库中执行 `python -m brainvela` 即可。
 
 ### 从 EEG-Agent-RAG 迁移
 
