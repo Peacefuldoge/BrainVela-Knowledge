@@ -4,6 +4,8 @@
 
 **读懂脑电，追溯证据。** 检索脑电文献与操作指南，沿引用回到原文。
 
+本仓库的项目代码采用 [Mozilla Public License 2.0（MPL-2.0）](LICENSE)。原 MIT 版权及许可声明见 [NOTICE](NOTICE)。论文、摘要和数据按各自的授权条款使用。
+
 [Core](https://github.com/Peacefuldoge/BrainVela-Core) · [Studio](https://github.com/Peacefuldoge/BrainVela-Studio) · **Knowledge** · [视觉规范与下载](https://github.com/Peacefuldoge/BrainVela-Core/blob/agent_dev/docs/brand/README.md)
 
 BrainVela Knowledge v0.5.0 配套 Core v0.5.1 和 Studio v0.5.2。若仅使用工作台内置知识库，在 Core 仓库中执行 `python -m brainvela` 即可。
