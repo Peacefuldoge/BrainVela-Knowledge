@@ -19,7 +19,7 @@ def test_public_identity():
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     assert project["name"] == "brainvela-knowledge"
     assert app.title == "BrainVela Knowledge"
-    assert app.version == __version__ == project["version"] == "0.5.3"
+    assert app.version == __version__ == project["version"] == "0.6.0"
     assert len(_guides()) == 9
     for cmd in ("brainvela-knowledge", "brainvela-rag", "eeg-rag"):
         assert project["scripts"][cmd] == "brainvela_knowledge.cli:main"

@@ -1,6 +1,6 @@
 # Verification history
 
-## BrainVela Knowledge v0.5.3
+## BrainVela Knowledge v0.6.0
 
 Run `python -m pytest -q` and `ruff check src tests` after installing `.[dev]`. The migration tests exercise both import paths, legacy and current module launchers, environment precedence, API branding and guide availability. To check an installed wheel outside the source tree, run `brainvela-knowledge --help`, `brainvela-rag --help` and `eeg-rag --help`.
 

@@ -8,19 +8,21 @@
 
 [Core](https://github.com/Peacefuldoge/BrainVela-Core) · [Studio](https://github.com/Peacefuldoge/BrainVela-Studio) · **Knowledge** · [视觉规范与下载](https://github.com/Peacefuldoge/BrainVela-Core/blob/agent_dev/docs/brand/README.md)
 
-BrainVela Knowledge v0.5.3 配套 Core v0.5.3 和 Studio v0.5.3。若仅使用工作台内置知识库，在 Core 仓库中执行 `python -m brainvela` 即可。
+BrainVela Knowledge v0.6.0 配套 Core v0.6.0 和 Studio v0.6.0。若仅使用工作台内置知识库，在 Core 仓库中执行 `python -m brainvela` 即可。
+
+内置工作台已收录批次交接摘要、质控复核与重试沿用数的说明。可提问「批次交接摘要会包含文件名和报错吗？」。重新启动本地知识库即可载入更新。
 
 ### 从 EEG-Agent-RAG 迁移
 
 - 新包 `brainvela-knowledge` 提供 `brainvela-knowledge` 和 `brainvela-rag` 命令。安装后可用 `python -m brainvela_knowledge --help` 检查。旧的 `eeg-rag` 命令、`python -m eeg_agent_rag` 和 `eeg_agent_rag.*` 导入仍可用。
-- 请在新环境安装 v0.5.3，避免同时安装两个分发包覆盖同名兼容入口。继续使用原有 SQLite 文件、Milvus 集合和 HTTP 路由，无须因更名重建索引。
+- 请在新环境安装 v0.6.0，避免同时安装两个分发包覆盖同名兼容入口。继续使用原有 SQLite 文件、Milvus 集合和 HTTP 路由，无须因更名重建索引。
 - 服务端优先级为显式构造参数、系统环境变量、`.env`、默认值。在同一来源中 `BRAINVELA_RAG_*` 优先，旧 `RAG_*` 保持兼容。客户端也可继续读取 `EEG_RAG_BASE_URL` 与 `EEG_RAG_API_KEY`。
 
 **独立、可供 BrainVela Agent 复用的 Milvus 混合检索 RAG 服务**
 
 `FastAPI + Milvus 2.6 + BGE-M3 + BM25 + RRF + (optional) CrossEncoder + Qwen3/vLLM`
 
-> Status: engineering-oriented starter release v0.5.3. It includes offline automated tests,
+> Status: engineering-oriented starter release v0.6.0. It includes offline automated tests,
 > but this release has **not** been live-verified against Docker Milvus or a GPU model server
 > in its packaging environment. It is not a clinical diagnosis system.
 

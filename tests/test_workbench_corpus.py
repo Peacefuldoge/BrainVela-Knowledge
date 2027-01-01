@@ -61,6 +61,7 @@ def index_path(tmp_path_factory):
     ("PLI 和 wPLI 的权重有什么区别", "wpli"),
     ("连接热图是重新计算的 wPLI 吗", "fc_heatmap"),
     ("批处理只有前十条，失败文件在哪里找", "manifest_json"),
+    ("批次交接摘要会包含文件名和报错吗？", "交接摘要"),
     ("HBN 和 MODMA 怎么映射到 26 通道", "HydroCel"),
     ("TDBRAIN 索引表缺失怎么办", "tdbrain-index"),
     ("交互波形抽点后频谱是否也会抽点？", "signal_preview"),
@@ -77,7 +78,8 @@ def test_workbench_returns_traceable_task_excerpt(index_path, query, term):
         hit = matching[0]
         assert hit["source"] == "eeg-workbench"
         assert hit["section"] and hit["page"] == 1
-        assert "0.4.1" in hit["content"][:400] and ".py" in hit["content"][:400]
+        version = "0.6.0" if term == "交接摘要" else "0.4.1"
+        assert version in hit["content"][:400] and ".py" in hit["content"][:400]
         assert hit["chunk_id"].startswith(hit["document_id"] + ":")
         doc = client.get("/v1/documents/" + hit["document_id"]).json()
         assert doc["title"] == hit["title"] and doc["status"] == "completed"
