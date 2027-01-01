@@ -1,16 +1,51 @@
-![BrainVela Knowledge — Read the signal. Trace the evidence.](docs/brand/banner.svg)
+<p align="center"><a href="https://github.com/Peacefuldoge/BrainVela-Core">Core</a> · <a href="https://github.com/Peacefuldoge/BrainVela-Studio">Studio</a> · <strong>Knowledge</strong></p>
 
-# BrainVela Knowledge
+<p align="center">
+  <a href="docs/brand/banner.svg"><img src="docs/brand/banner.svg" width="100%" alt="BrainVela Knowledge · Read the signal. Trace the evidence."></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Peacefuldoge/BrainVela-Knowledge/releases/tag/v0.6.0"><img src="https://img.shields.io/badge/Knowledge-v0.6.0-126c74?style=flat-square" alt="Knowledge v0.6.0"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11–3.13-35659a?style=flat-square" alt="Python 3.11–3.13"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-516078?style=flat-square" alt="MPL 2.0"></a>
+</p>
 
-**读懂脑电，追溯证据。** 检索脑电文献与操作指南，沿引用回到原文。
+<h1 align="center">BrainVela Knowledge · 从分析问题追溯到引用片段</h1>
 
-本仓库的项目代码采用 [Mozilla Public License 2.0（MPL-2.0）](LICENSE)。原 MIT 版权及许可声明见 [NOTICE](NOTICE)。论文、摘要和数据按各自的授权条款使用。
+想核对预处理参数，或了解某种连接指标的适用条件？在 Studio 里检索指南和方法摘要，展开引用查看出处。需要检索自己的文献时，可以单独部署混合检索服务。
 
-[Core](https://github.com/Peacefuldoge/BrainVela-Core) · [Studio](https://github.com/Peacefuldoge/BrainVela-Studio) · **Knowledge** · [视觉规范与下载](https://github.com/Peacefuldoge/BrainVela-Core/blob/agent_dev/docs/brand/README.md)
+<p align="center">
+  <a href="https://github.com/Peacefuldoge/BrainVela-Knowledge/releases/download/v0.6.0/brainvela_knowledge-0.6.0-py3-none-any.whl"><strong>下载 Python 安装包</strong></a> · <a href="https://github.com/Peacefuldoge/BrainVela-Knowledge/releases/tag/v0.6.0">版本说明</a> · <a href="#local">本地体验</a> · <a href="#deploy">独立部署</a> · <a href="#evaluate">检索评测</a> · <a href="docs/workbench-corpus.zh-CN.md">建库指南</a>
+</p>
 
-BrainVela Knowledge v0.6.0 配套 Core v0.6.0 和 Studio v0.6.0。若仅使用工作台内置知识库，在 Core 仓库中执行 `python -m brainvela` 即可。
+<a name="local"></a>
 
-内置工作台已收录批次交接摘要、质控复核与重试沿用数的说明。可提问「批次交接摘要会包含文件名和报错吗？」。重新启动本地知识库即可载入更新。
+## 用内置知识库查一条证据
+
+准备 Python 3.11–3.13、Git、pip 和 venv。首次安装需要联网。已有配套组件时，在 Core 目录运行最后一行即可。
+
+```bash
+git clone https://github.com/Peacefuldoge/BrainVela-Core.git
+cd BrainVela-Core
+python -m brainvela
+```
+
+1. 打开工作台的 **知识库**，点击 **检查连接**。
+2. 选择 **Vinck 的 wPLI 文章**，点击 **检索证据**。
+3. 展开 **定位原始片段**，核对文档编号、片段编号和 DOI。检索结果指向已收录的摘要，引用前请核对论文原文。
+
+<p align="center">
+  <a href="docs/citations.png"><img src="docs/citations.png" width="355" alt="Studio 中的检索结果与引用定位。"></a><br>
+  <em>Studio 中的检索结果与引用定位。</em>
+</p>
+
+## 选择运行方式
+
+| 需求 | 运行方式 | 数据与依赖 |
+| --- | --- | --- |
+| 查询内置指南与方法摘要 | 从 Core 启动，或在已安装的 Studio 中运行 `brainvela-studio --local-rag` | 5 份指南、4 份摘要。本地临时索引随正常退出清理，检索无需 Docker、模型权重或 LLM |
+| 导入自己的 PDF、Markdown 或 TXT | [部署独立服务](#deploy) | SQLite 管理文档，Milvus 提供向量与 BM25 检索，可选重排与模型生成 |
+
+**v0.6.0** 新增批次交接指南。试问“批次交接摘要会包含文件名和报错吗？”或“如何重试失败和待处理的文件？”。重启本地工作台即可载入新版指南。
 
 ### 从 EEG-Agent-RAG 迁移
 
@@ -18,25 +53,9 @@ BrainVela Knowledge v0.6.0 配套 Core v0.6.0 和 Studio v0.6.0。若仅使用�
 - 请在新环境安装 v0.6.0，避免同时安装两个分发包覆盖同名兼容入口。继续使用原有 SQLite 文件、Milvus 集合和 HTTP 路由，无须因更名重建索引。
 - 服务端优先级为显式构造参数、系统环境变量、`.env`、默认值。在同一来源中 `BRAINVELA_RAG_*` 优先，旧 `RAG_*` 保持兼容。客户端也可继续读取 `EEG_RAG_BASE_URL` 与 `EEG_RAG_API_KEY`。
 
-**独立、可供 BrainVela Agent 复用的 Milvus 混合检索 RAG 服务**
+## Standalone retrieval service
 
-`FastAPI + Milvus 2.6 + BGE-M3 + BM25 + RRF + (optional) CrossEncoder + Qwen3/vLLM`
-
-> Status: engineering-oriented starter release v0.6.0. It includes offline automated tests,
-> but this release has **not** been live-verified against Docker Milvus or a GPU model server
-> in its packaging environment. It is not a clinical diagnosis system.
-
-## 本地工作台快速入口
-
-在同一 Python 环境安装配套的 Core、UI（含 web）和 RAG 后，运行
-`brainvela-studio --local-rag` 即可使用临时知识库。打开工作台的“知识库”，
-点击“检查连接”，再搜索“配对质控不可比较是什么意思”。这条命令由 UI 提供。
-
-默认语料有 5 份工作台指南和 4 份方法论文中文摘要，共 9 份文档、59 个章节。
-其中 7 节介绍 Core 0.4.2 的信号变换与结果对比，可搜索“FFT 补零会提高频率分辨率吗”。
-展开“定位原始片段”可查看 `document_id` 与 `chunk_id`。论文摘要另附年份和 DOI。
-临时索引随本次工作台启动创建，正常退出时清理，检索无需 Docker、模型下载或 LLM。
-如需保留索引、加入其他资料或独立评测，见[手工建库与工作台联调](docs/workbench-corpus.zh-CN.md)。
+This release includes offline automated tests. Docker Milvus and GPU model serving were not verified in the packaging environment. For research use only.
 
 ## 1. What is implemented?
 
@@ -53,6 +72,8 @@ BrainVela Knowledge v0.6.0 配套 Core v0.6.0 和 Studio v0.6.0。若仅使用�
 Not implemented yet: OCR, scientific table extraction, distributed task queue, PostgreSQL,
 full tenant ACL/RBAC, GraphRAG, atomic Milvus/SQLite transactions, automated citation
 entailment verification, or clinical-quality validation. See `docs/architecture.md`.
+
+<a name="deploy"></a>
 
 ## 2. Quick start (Windows 11 + WSL2 / Ubuntu)
 
@@ -218,6 +239,8 @@ PubMed abstract and full-text reuse terms are not universal. Do not assume a Pub
 index entry means a paper is open-access or redistributable. For paper PDFs, prefer
 PMC Open Access works with verified per-article license and provenance.
 
+<a name="evaluate"></a>
+
 ## 7. Retrieval evaluation and ablations
 
 Run the [52 workbench questions](data/sample/workbench_eval.jsonl) and
@@ -318,3 +341,8 @@ actual Milvus integration tests, grounded answer verification, and a knowledge-b
 
 **Medical usage disclaimer:** information retrieval and citation support only; not
 medical diagnosis, clinical decision-making, or autonomous patient management.
+
+
+## 许可与署名
+
+项目代码采用 [MPL 2.0](LICENSE)。原 MIT 版权及许可声明见 [NOTICE](NOTICE)。[品牌资源与使用说明](https://github.com/Peacefuldoge/BrainVela-Core/blob/agent_dev/docs/brand/README.md)。论文、摘要和数据按各自的授权条款使用。
